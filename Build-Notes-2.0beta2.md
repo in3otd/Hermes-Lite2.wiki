@@ -18,7 +18,7 @@ Hermes-Lite 2.0beta2 builders must procure all required parts on their own. Ther
  * Standard which includes QRP PA, digital bias, TR relay, low power RF/PA switch, high current 9V supply and instrumentation slow ADC
  * No PA which only includes low power RF output
 
- You can both BOMs [here](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/bom). Please be sure that the BOM says 2.0beta2 at the top of the first page.
+You can find both BOMs [here](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/bom). Please be sure that the BOM says 2.0beta2 at the top of the first page.
 
 The BOMs include links to Mouser or Digi-Key sources for the part line items. There also may be group members who have created sharable shopping carts. Please check the [Hermes-Lite Google Group](https://groups.google.com/forum/#!forum/hermes-lite) for the latest details.
 
