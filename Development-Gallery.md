@@ -14,3 +14,7 @@ Below is a picture of a bare beta2 PCB in a target enclosure. This enclosure is 
 
 
 ![](development/hl2pcbincase.jpg)
+
+## Power Amplifier with Heat Sinking in Place
+
+![](development/hl2heatsink.jpg)
