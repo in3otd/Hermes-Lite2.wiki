@@ -262,7 +262,7 @@ This version of Quisk adds a PA button to the lower left corner of the main wind
 
 ![](pictures/quiskpa2.png)
 
-In the picture above, the pop up window with the 2 bias sliders is also shown. This window is opened and closed by pressing the small slider button just to the right of the PA button. The raw potentiometer settings sent to U15 are displayed in the window title. These values range from 0 to 255. The lowest voltage, roughly 0.03V, is seen with a setting of 255. The highest voltage, a few tens of millivolts less than your 3.3V supply, is seen with a setting of 0. Vbias ~= slider_value*.012784 + .03. The left slider sets the bias for Q3, bias0. The right slider is for Q4, bias1.  
+In the picture above, the pop up window with the 2 bias sliders is also shown. This window is opened and closed by pressing the small slider button just to the right of the PA button. The raw potentiometer settings sent to U15 are displayed in the window title. These values range from 0 to 255. The lowest voltage, roughly 0.03V, is seen with a setting of 255. The highest voltage, a few tens of millivolts less than your 3.3V supply, is seen with a setting of 0. Vbias ~= slider_value x .012784 + .03. The left slider sets the bias for Q3, bias0. The right slider is for Q4, bias1.  
 
 Each AFT05MS003 requires roughly 100mA of current for proper bias. We can measure this current in several ways:
 
@@ -273,11 +273,11 @@ Once you are measuring current, connect a dummy load, start Quisk and enable the
 
 If you are measuring current through the centertap of T3, the target bias is simply 100 mA for each transistor. If instead you are measuring current at the main power connector, then you must estimate. First, measure a baseline current when PTT is enabled on Quisk (no signal though) and both sliders are at 255. Next, estimate the current change at the power connector for 100mA of bias current:
 
-Idelta = (targetbiascurrent*Vpa)/(powersupplyefficiency*Vexternalpowersupply)
+Idelta = (targetbiascurrent x Vpa)/(powersupplyefficiency x Vexternalpowersupply)
 
 For my HL2 with Vpa at 8.95V, power supply efficiency of roughly 0.9 (see Claudio's measurements), and voltage input of 13.8V, I calculate:
 
-Idelta = 72mA = (0.1*8.95)/(0.9*13.8)
+Idelta = 72mA = (0.1 x 8.95)/(0.9 x 13.8)
 
 This is only an estimate. It can be difficult to obtain an accurate efficiency number at low currents. Please update this wiki if you have a better way of doing this. In practice, I measured a change of 50 to 60 mA at the power connector for a bias change of 100 mA. For reference and comparison, my measurements are below. 
 
