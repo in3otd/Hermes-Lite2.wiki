@@ -248,10 +248,54 @@ Initial experiments show that there is too much drive to the AFT05MS003-based am
 
 ![](development/hl2heatsink.jpg)
 
-### Testing
+### Testing and Usage
 
-The firmware to test the power amplifier is currently being developed. It does not support easily changing the bias levels. Early experiments used a Raspberry PI with I2C interface to make these adjustmetns.
+Before using the onboard AFT05MS003-based PA, please make sure that you have:
+ * Replaced U14 with a 3.3V equivalent, LP2985-33DBVR
+ * Swapped pins 1 and 12 of relay K2
 
+Currently, the PA may only be used with this [modified version of Quisk](https://github.com/softerhardware/Hermes-Lite2/tree/master/software/quisk). This version is for Linux only. All other software will never enable bias to Q3 and Q4. A future plan is to release a secondary program to manage Hermes-Lite 2 specific features separately so that it can still be used with other openHPSDR software.
+
+![](pictures/quiskpa1.png)
+
+This version of Quisk adds a PA button to the lower left corner of the main window as pictured above. If this button is inactive as pictured above, then the PA is disabled and the lowpower RF is enabled with output on RF1. But if the button is pressed and activated, as shown below, then the lowpower RF is disabled and the PA is enabled with output on relay-switched RF2. 
+
+![](pictures/quiskpa2.png)
+
+In the picture above, the pop up window with the 2 bias sliders is also shown. This window is opened and closed by pressing the small slider button just to the right of the PA button. The raw potentiometer settings sent to U15 are displayed in the window title. These values range from 0 to 255. The lowest voltage, roughly 0.03V, is seen with a setting of 255. The highest voltage, a few tens of millivolts less than your 3.3V supply, is seen with a setting of 0. Vbias ~= slider_value*.012784 + .03. The left slider sets the bias for Q3, bias0. The right slider is for Q4, bias1.  
+
+Each AFT05MS003 requires roughly 100mA of current for proper bias. We can measure this current in several ways:
+
+ * Do not solder the centertap of T3 at first, but leave a length of wire. Insert an ammeter and optional current limiting ~5 Ohm resistor between the centertap leads of T3 and pad 2 of T3. 
+ * Insert an ammeter in the main power supply.
+
+Once you are measuring current, connect a dummy load, start Quisk and enable the PA. Ensure that both bias sliders are set to 255, essentially 0V bias. With no microphone input to Quisk or spot value of 0, press PTT on Quisk. Lower one slider until you measure the target current. It is best to take tiny steps with the slider. You can click on the slider then use the up and down arrows on your keyboard to change the value in single increments. You may need to wait 20 to 30 seconds for the bias current to stabilize. Once you have found the setting for one transistor, push that slider back up to 255 and repeat for the other transistor. The setting for each transistor may differ slightly. In the picture, my setting for Q3 is 28 (2.92V) but Q4 is 24 (2.97V).
+
+If you are measuring current through the centertap of T3, the target bias is simply 100 mA for each transistor. If instead you are measuring current at the main power connector, then you must estimate. First, measure a baseline current when PTT is enabled on Quisk (no signal though) and both sliders are at 255. Next, estimate the current change at the power connector for 100mA of bias current:
+
+Idelta = (targetbiascurrent*Vpa)/(powersupplyefficiency*Vexternalpowersupply)
+
+For my HL2 with Vpa at 8.95V, power supply efficiency of roughly 0.9 (see Claudio's measurements), and voltage input of 13.8V, I calculate:
+
+Idelta = 72mA = (0.1*8.95)/(0.9*13.8)
+
+This is only an estimate. It can be difficult to obtain an accurate efficiency number at low currents. Please update this wiki if you have a better way of doing this. In practice, I measured a change of 50 to 60 mA at the power connector for a bias change of 100 mA. For reference and comparison, my measurements are below. 
+
+
+| Description   | Measurement at 13.8V Input | 
+| ------------- |-------------:|
+| RX only | 210mA |
+| TX no signal | 220mA |
+| TX, Q3 at ~100mA | 280mA |
+| TX, Q4 at ~100mA | 275mA |
+| TX at 3W | 880mA |
+| TX at 5W | 1170mA |
+
+It is easiest to measure the bias voltage at the two vias near pin 1 of DB3.
+
+Once you determine a good bias setting for each transistor, you can have Quisk start with the desired setting by editing your .quisk_conf.py file. See hermes/quisk_conf_hermeslite2.py for examples. There is a new way to save these settings but it is not implemented yet.
+
+Before operating, make sure your transistors are well heat sinked. Also, the PA is currently overdriven and we need to add proper attenuation to the input of the PA. I run Quisk with TX levels of ~20% for 5W output.
 
 
 ## Input Output
