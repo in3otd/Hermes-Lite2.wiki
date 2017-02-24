@@ -40,11 +40,49 @@ This table will be filled in with all write locations active in the Hermes-Lite2
 | 0x000002 | [31:0]  | Original |
 | 0x000003 | [31:0]  | Original |
 | 0x000004 | [31:0]  | Original |
+| 0x000005 | [31:0]  | Original |
+| 0x000006 | [31:0]  | Original |
+| 0x000007 | [31:0]  | Original |
+| 0x000008 | [31:0]  | Original |
+| 0x000009 | [31:0]  | Reserved |
+| 0x00000a | [31:0]  | Reserved |
+| 0x00000b | [31:0]  | Reserved |
+| 0x00000e | [31:0]  | Reserved |
+| 0x00000f | [31:0]  | Reserved |
+| 0x000010 | [31:0]  | Reserved |
+| 0x000011 | [31:0]  | Reserved |
+| 0x000018 |         | Seldom touched protected bits |
+|          | [1]     | I2C2 1=unlock **0**=lock |
+|          | [0]     | I2C1 1=unlock **0**=lock |
+| 0x000019 | [1]     | TR 1=disable **0**=enable |
+|          | [0]     | PA 1=enable **00**=disable |
+| 0x000020 | [31:0]  | I2C1 |
+| 0x000021 | [31:0]  | I2C2 |
+| 0x00007f | [16]    | BANK 1=sticky **0**=apply for next write only |
+|          | [15:0]  | BANK |
 
 
+### I2C
+
+To save FPGA resources but provide general write access to I2C, lowlevel commands are created in software for the I2C. These will be described in more detail later, but the format for setting bias voltages is given.
 
 
+#### Bias
 
+Bias voltages are set via I2C2. First, you must unlock I2C2. Then you write the following words to the I2C2 address to program a specific bias voltage. when done, lock I2C2.
 
+Bias[7:0] is an 8-bit value. A value of 0xff is the lowest bias voltage in the range. A value of 0x00 is the highest. There are 256 linear steps. The actual bias range depends on the PA implemented.
 
+During experimentation or initial current measurement, set the volatile value. Once a user picks a final bias value, set the nonvolatile value. The nonvolatile value is only loaded at the next power cycle.
 
+##### Set Bias0 Volatile Value
+I2C2 = 0x06a800vv where vv is bias0[7:0]
+
+##### Set Bias0 Nonvolatile Value
+I2C2 = 0x06a820vv where vv is bias0[7:0]
+
+##### Set Bias1 Volatile Value
+I2C2 = 0x06a810vv where vv is bias1[7:0]
+
+##### Set Bias1 Nonvolatile Value
+I2C2 = 0x06a830vv where vv is bias1[7:0]
