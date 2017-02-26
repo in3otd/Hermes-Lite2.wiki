@@ -3,7 +3,7 @@
 
 This protocol is based on the [original openHPSDR protocol](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FDocumentation%2FUSB_protocol_V1.58.doc). It is intended to remain compatible with a core subset of the openHPSDR protocol such that the Hermes-Lite2 may operate in basic mode with standard openHPSDR software.
 
-## Writes from PC to Hermes-Lite2
+## Data from PC to Hermes-Lite2
 
 ### Interpretation of Original Protocol Command & Control
 
@@ -16,62 +16,70 @@ This protocol is based on the [original openHPSDR protocol](http://svn.tapr.org/
 | C3 | [7:0] | DATA[15:8]  |
 | C4 | [7:0] | DATA[7:0]   |
 
-### New ADDR and DATA
 
-ADDR[22:0] is a 23-bit write address and is formed by concatenating a 16-bit bank value, BANK[15:0] with 7 bits from the original protocol. ADDR[22:0] = {BANK[15:0],C0[7:1]}. It is specified so that when BANK = 0, the default, all addresses map to original openHPSDR command and control locations. The higher order address bits of BANK must be set by writing a memory mapped location as described in the memory map table. 
+### Base Memory Map
 
-DATA[31:0] is a 32-bit data word that is written to ADDR. It is specified so that when ADDR maps to an original openHPSDR location, the data word is the original C1,C2,C3,C4 bytes concatenated. 
+This table shows the Hermes-Lite2 memory map for the 128 words of original openHPSDR configuration space. For added memory locations ADDR>=0x18, Hermes-Lite2 requires that values only be written by software on change. Software may use the write acknowledge described later to confirm that the write occurred. For locations ADDR<0x18, writes of the same value can be sent repeatedly as in the original openHPSDR protocol.
 
-Writes are "fire and forget", as in the original protocol.
+Please refer to the [original openHPSDR protocol](http://svn.tapr.org/filedetails.php?repname=OpenHPSDR+Main&path=%2Ftrunk%2FDocumentation%2FUSB_protocol_V1.58.doc) when adding or repurposing locations. As of version 1.58, openHPSDR defines uses for addresses from 0x00 up to and including 0x11. 
 
-Addresses 0x000000 through 0x000017 may be written at any time. This is to support the "round robin" nature of the original protocol. Data need not be written in round robin fashion for the Hermes-Lite2. It is recommended that software only write address 0x000000 when no other writes are pending.
+| ADDR | DATA    | Description |
+| ---- | ------- | ----------- |
+| 0x00 | [25:24] | Speed (00=48kHz, 01=96kHz, 10=192kHz, 11=384kHz) |
+| 0x00 | [23:17] | Open Collector Outputs on Penelope or Hermes |
+| 0x00 | [12] | Hardware AGC (0=off, 1=on) |
+| 0x00 | [11] | LNA Gain MSB, to be changed |
+| 0x00 | [10] | VNA fixed RX Gain (0=-6dB, 1=+6dB) |
+| 0x00 | [6:3] | Number of Receivers (0000=1 to max 1011=12) |
+| 0x00 | [2] | Duplex (0=off, 1=on) |
+| 0x01 | [31:0] | TX1 NCO Frequency in Hz |
+| 0x02 | [31:0] | RX1 NCO Frequency in Hz |
+| 0x03 | [31:0] | If present, RX2 NCO Frequency in Hz |
+| 0x04 | [31:0] | If present, RX3 NCO Frequency in Hz |
+| 0x05 | [31:0] | If present, RX4 NCO Frequency in Hz |
+| 0x06 | [31:0] | If present, RX5 NCO Frequency in Hz |
+| 0x07 | [31:0] | If present, RX6 NCO Frequency in Hz |
+| 0x08 | [31:0] | If present, RX7 NCO Frequency in Hz |
+| 0x09 | [31:24] | Hermes TX Drive Level
+| 0x09 | [23] | VNA mode (0=off, 1=on) |
+| 0x09 | [19] | Onboard PA (0=off, 1=on) |
+| 0x09 | [18] | Q5 switch external PTT in low power mode |
+| 0x09 | [15:0] | VNA reserved |
+| 0x0a | [22] | PureSignal (0=disable, 1=enable) |
+| 0x0a | [4:0] | LNA[4:0] |
+| 0x12 | [31:0] | If present, RX8 NCO Frequency in Hz |
+| 0x13 | [31:0] | If present, RX9 NCO Frequency in Hz |
+| 0x14 | [31:0] | If present, RX10 NCO Frequency in Hz |
+| 0x15 | [31:0] | If present, RX11 NCO Frequency in Hz |
+| 0x16 | [31:0] | If present, RX12 NCO Frequency in Hz |
+| 0x20 | [31:24] | I2C1 cookie, must be 0x06 to write |
+| 0x20 | [23] | I2C1 stop at end (0=continue, 1=stop) |
+| 0x20 | [22:16] | I2C1 target chip address |
+| 0x20 | [15:8] | I2C1 control |
+| 0x20 | [7:0] | I2C1 data |
+| 0x21 | [31:24] | I2C2 cookie, must be 0x06 to write |
+| 0x21 | [23] | I2C2 stop at end (0=continue, 1=stop) |
+| 0x21 | [22:16] | I2C2 target chip address |
+| 0x21 | [15:8] | I2C2 control |
+| 0x21 | [7:0] | I2C2 data |
+| 0x2b | [31:24] | Predistortion subindex |
+| 0x2b | [19:16] | Predistortion |
+| 0x7f | [23:0] | Extended Write Address |
 
-Addresses 0x000018 through 0x7fffff result in a firmware write when written to. They must only be written to by software when a value at that addresses must be changed. 
 
-### Write Memory Map
+### Extended Memory Map
 
-This table will be filled in with all write locations active in the Hermes-Lite2. For now, locations mapping to original protocol locations are described as "Original" or "Reserved." 
-
-
-| ADDR     | DATA    | Description |
-| -------- | ------- | ----------- |
-| 0x000000 | [31:0]  | Original |
-| 0x000001 | [31:0]  | Original |
-| 0x000002 | [31:0]  | Original |
-| 0x000003 | [31:0]  | Original |
-| 0x000004 | [31:0]  | Original |
-| 0x000005 | [31:0]  | Original |
-| 0x000006 | [31:0]  | Original |
-| 0x000007 | [31:0]  | Original |
-| 0x000008 | [31:0]  | Original |
-| 0x000009 | [31:0]  | Reserved |
-| 0x00000a | [31:0]  | Reserved |
-| 0x00000b | [31:0]  | Reserved |
-| 0x00000e | [31:0]  | Reserved |
-| 0x00000f | [31:0]  | Reserved |
-| 0x000010 | [31:0]  | Reserved |
-| 0x000011 | [31:0]  | Reserved |
-| 0x000018 |         | Seldom touched protected bits |
-|          | [1]     | I2C2 1=unlock **0**=lock |
-|          | [0]     | I2C1 1=unlock **0**=lock |
-| 0x000019 | [1]     | TR 1=disable **0**=enable |
-|          | [0]     | PA 1=enable **00**=disable |
-| 0x000020 | [31:0]  | I2C1 |
-| 0x000021 | [31:0]  | I2C2 |
-| 0x00007f | [16]    | BANK 1=sticky **0**=apply for next write only |
-|          | [15:0]  | BANK |
+To reserve space for possible future expansion, the value written to base address 0x7f is interpretted as an extended address. The 32-bit word formed from the first left and write audio data, <L1><L0><R1><R0>, is the data written for extended writes. The extended address space does not overalp with the base address space. The extended memory map will be added as needed.
 
 
 ### I2C
 
-To save FPGA resources but provide general write access to I2C, lowlevel commands are created in software for the I2C. These will be described in more detail later, but the format for setting bias voltages is given.
+To save FPGA resources but provide general write access to I2C, low-level commands are created in software for the I2C as specified in the memory map.
 
 
 #### Bias
 
-Bias voltages are set via I2C2. First, you must unlock I2C2. Then you write the following words to the I2C2 address to program a specific bias voltage. when done, lock I2C2.
-
-Bias[7:0] is an 8-bit value. A value of 0xff is the lowest bias voltage in the range. A value of 0x00 is the highest. There are 256 linear steps. The actual bias range depends on the PA implemented.
+Bias voltages are set via I2C2. Bias[7:0] is an 8-bit value. A value of 0xff is the lowest bias voltage in the range. A value of 0x00 is the highest. There are 256 linear steps. The actual bias range depends on the PA implemented.
 
 During experimentation or initial current measurement, set the volatile value. Once a user picks a final bias value, set the nonvolatile value. The nonvolatile value is only loaded at the next power cycle.
 
@@ -86,3 +94,39 @@ I2C2 = 0x06a810vv where vv is bias1[7:0]
 
 ##### Set Bias1 Nonvolatile Value
 I2C2 = 0x06a830vv where vv is bias1[7:0]
+
+
+## Data from Hermes-Lite2 to PC
+
+### Interpretation of Original Protocol Command & Control
+
+| Command & Control | Bits | Description |
+| ------------- | ------------- | ----- |
+| C0 | [7:3] | RADDR[4:0] |
+|    | [2] | Dot |
+|    | [1] | Dash |
+|    | [0] | PTT |
+| C1 | [7:0] | RDATA[31:24] |
+| C2 | [7:0] | RDATA[23:16] |
+| C3 | [7:0] | RDATA[15:8]  |
+| C4 | [7:0] | RDATA[7:0]   |
+
+### Base Memory Map
+
+| RADDR | RDATA    | Description |
+| ---- | ------- | ----------- |
+| 0x00 | [24]  | RF ADC Overload |
+| 0x00 | [7:0] | Firmware Version |
+| 0x01 | [31:16] | Temperature |
+| 0x01 | [15:0] | Forward Power |
+| 0x02 | [31:16] | Reverse Power |
+| 0x02 | [15:0] | Current |
+
+### Write Acknowledge
+
+The Hermes-Lite2 returns a hash in first Mic/Line sample M1,M0 position. This hash identifies the last write and sequence number that the Hermes-Lite2 received from the host. 
+
+ * HASH[15:0] = {(DATA[31:24]^DATA[23:16]^DATA[15:8]^DATA[7:0]),ADDR[6:0],SEQ[0]}
+
+SEQ is the Sequence Number as defined in [this document](http://svn.tapr.org/repos_sdr_hpsdr/trunk/Metis/Documentation/Metis-%20How%20it%20works_V1.33.pdf). Software confirms a write succeeded by checking for matching data checksum and addr. The least significant bit toggles with each write received so that software can distinguish between two identical writes.
+
