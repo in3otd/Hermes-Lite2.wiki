@@ -64,12 +64,19 @@ Please refer to the [original openHPSDR protocol](http://svn.tapr.org/filedetail
 | 0x21 | [7:0] | I2C2 data |
 | 0x2b | [31:24] | Predistortion subindex |
 | 0x2b | [19:16] | Predistortion |
-| 0x7f | [23:0] | Extended Write Address |
+| 0x7f | [31:0] | Extended Write Data |
 
 
-### Extended Memory Map
+### Additional Command and Control
 
-To reserve space for possible future expansion, the value written to base address 0x7f is interpretted as an extended address. The 32-bit word formed from the first left and write audio data, <L1><L0><R1><R0>, is the data written for extended writes. The extended address space does not overalp with the base address space. The extended memory map will be added as needed.
+Since the Hermes-Lite2 does not include an audio codec, there is no use for the audio data sent to the Hermes-Lite2. The first stereo audio sample pair, <L1><L0><R1><R0>, as described in the openHPSDR specification, occurs immediately after the 32-bit DATA word in a frame. This 32-bit word is repurposed for Hermes-Lite2 use as follows:
+
+ * [31:24] WTAG
+ * [23:0] EADDR 
+
+The write tag, WTAG, is a tag assigned by software to identify this write. It is returned to the PC if the write occurs as described later.
+
+The extended address, EADDR, is the location to which the extended write data, base address 0x7f, will be written. This reserves space for possible future expansion. The extended address space does not overalp with the base address space. The extended memory map will be added as needed.
 
 
 ### I2C
@@ -124,9 +131,4 @@ I2C2 = 0x06a830vv where vv is bias1[7:0]
 
 ### Write Acknowledge
 
-The Hermes-Lite2 returns a hash in first Mic/Line sample M1,M0 position. This hash identifies the last write and sequence number that the Hermes-Lite2 received from the host. 
-
- * HASH[15:0] = {(DATA[31:24]^DATA[23:16]^DATA[15:8]^DATA[7:0]),ADDR[6:0],SEQ[0]}
-
-SEQ is the Sequence Number as defined in [this document](http://svn.tapr.org/repos_sdr_hpsdr/trunk/Metis/Documentation/Metis-%20How%20it%20works_V1.33.pdf). Software confirms a write succeeded by checking for matching data checksum and addr. The least significant bit toggles with each write received so that software can distinguish between two identical writes.
-
+The Hermes-Lite2 returns WTAG in first Mic/Line sample M1 position. This tag identifies the last write seen by the Hermes-Lite2. Software confirms a write succeeded by assigning a tag to a write and then seeing that that tag was returned by the Hermes-Lite2. If the Hermes-Lite2 needs to send more return packets before a new write is received, it will repeat the last tag. An alternate behavior could be to only return a tag once, and then use the null tag 0. Software would not use 0 as a real tag.
