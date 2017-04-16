@@ -2,25 +2,25 @@
 
 This page presents simulation results for the Hermes-Lite2 receiver. These are simulations of Verilog RTL modules that are used in the FPGA firmware. The intent is to confirm that the Verilog RTL is producing expected results given the finite integers and opportunity for truncation, lost bits and other mistakes in the Verilog RTL. This is not a general DSP modeling methodology as it requires more lines of code and simulation time. Tools such as [NumPy](http://www.numpy.org/) with [SciPy](https://www.scipy.org/), [MATLAB](https://www.mathworks.com/) or [GNU Octave](https://www.gnu.org/software/octave/) are more suitable for high-level DSP algorithm modeling and development.
 
-The entirely open source simulation methodology uses [MyHDL](http://myhdl.org/) and Verilog RTL [co-simulation](http://docs.myhdl.org/en/stable/manual/cosimulation.html). The [Icarus Verilog simulator](http://iverilog.icarus.com/) is used to simulate the Hermes-Lite2 Verilog RTL. [NumPy](http://www.numpy.org/) with [SciPy](https://www.scipy.org/) and [pyFFTW](https://hgomersall.github.io/pyFFTW/) as well as [matplotlib](https://matplotlib.org/) are used to create stimulus, check results and create plots. See the end of this wiki page for help on repeating these experiments.
+The entirely open source simulation methodology uses [MyHDL](http://myhdl.org/) and Verilog RTL [co-simulation](http://docs.myhdl.org/en/stable/manual/cosimulation.html). The [Icarus Verilog simulator](http://iverilog.icarus.com/) is used to simulate the Hermes-Lite2 Verilog RTL. [NumPy](http://www.numpy.org/) with [SciPy](https://www.scipy.org/) and [pyFFTW](https://hgomersall.github.io/pyFFTW/) as well as [matplotlib](https://matplotlib.org/) are used to create stimuli, check results and create plots. See the end of this wiki page for help on repeating these experiments.
 
 # Maximum Strength Signal
 
-This test presents a full-scale synthesized 5.02 MHz sine wave to the receiver Cordic. The Cordic is tuned to 5 MHz and includes a mixer/multiplier. The complex data from the Cordic then passed through a fixed decimate by 8 CIC filter and then another variable CIC set to decimate by 12. This corresponds to the Hermes-Lite firmware with a 73.728 MHz clock (may be set to 76.8 for Hermes-Lite2) and 96 kHz receiver bandwidth. 
+This test presents a full-scale synthesized 5.02 MHz sine wave to the receiver Cordic. The Cordic is tuned to 5 MHz and includes a mixer/multiplier. The complex data from the Cordic is then passed through a fixed decimate by 8 CIC filter and then another variable CIC set to decimate by 12. This corresponds to the Hermes-Lite firmware with a 73.728 MHz clock (may be set to 76.8 for Hermes-Lite2) and 96 kHz receiver bandwidth. 
 
 ## 14-Bit CIC to VARCIC Path
 
-The original RTL used 14-bit wide I ad Q data connections from the first CIC to the variable CIC. There has been discussion that this width is not enough and data is lost here for the lowest amplitude signals.
+The original RTL used 14-bit wide I and Q data connections from the first CIC to the variable CIC. There has been discussion that this width is not enough and data is lost here for the lowest amplitude signals.
 
 ### Cordic Output
 
-Below is the frequency spectrum at the Cordic output. Since the syntheic input is not complex IQ as with the real ADC, there are two images of the signal of interest at -5.0MHz+5.02MHz=0.02MHz and -5.0MHz-5.02MHz=-10.02MHz. After filtering, only the image at 20kHz will remain. Processing gain is 39.1 dB for the FFT only. The expected noise floor is 74 (for full-scale 12-bit synthetic signal) + 39.1 = 113.1 dB and is in good agreement with the plot.
+Below is the frequency spectrum at the Cordic output. Since the synthetic input is not complex IQ to model the real ADC, there are two images of the signal of interest at -5.0MHz+5.02MHz=0.02MHz and -5.0MHz-5.02MHz=-10.02MHz. After filtering, only the image at 20kHz will remain. Processing gain is 39.1 dB for the FFT only. The expected noise floor is 74 (for full-scale 12-bit synthetic signal) + 39.1 = 113.1 dB and is in good agreement with the plot. Right-click and open any plot in a separate tab for a larger view.
 
 ![pcordic1](pictures/rxsim/cordic1.png)
 
 ### CIC Output
 
-Below is the frequency spectrum at the fixed decimate by 8 CIC output. Processing gain is 39.1 dB for the FFT and 9.0 dB for the filters. The expected noise floor is 74+39.1+9.0=122.1 dB. Note the spur at -800 kHz probably due to the full amplitude of the test signal. This will be filtered out.
+Below is the frequency spectrum at the fixed decimate by 8 CIC output. Processing gain is 39.1 dB for the FFT and 9.0 dB for the filters. The expected noise floor is 74+39.1+9.0=122.1 dB. Note the spur at -800 kHz, probably due to the full amplitude of the test signal. This will be filtered out.
 
 ![pcic1](pictures/rxsim/cic1.png)
 
@@ -35,7 +35,7 @@ Below is the frequency spectrum at the variable CIC output. Note that this is st
 
 # Minimum Strength Signal
 
-The 5.02 MHz synthetic signal was scaled in amplitude so that only the least significant bit ever changes. Also, there is no nice multiple of 5.02 MHz that will equal the sampling frequency of 73.728 MHz. This is can't be represented by a short sequence of bit changes and forces a longer and more complex sequence. The tests check to see if this minimum strength signal is still detectable.
+The 5.02 MHz synthetic signal was scaled in amplitude so that only the least significant bit ever changes. Also, there is no nice multiple of 5.02 MHz that will equal the sampling frequency of 73.728 MHz. This can't be represented by a short sequence of bit changes and forces a longer and more complex sequence. The tests check to see if this minimum strength signal is still detectable.
 
 ## 14-Bit CIC to VARCIC Path
 
@@ -91,7 +91,7 @@ To see the effects of noise and dither, Gaussian noise was added to the syntheti
 
 ### Cordic Output
 
-Below is the frequency spectrum at the Cordic output. The dither signal and its image are clearly visible, but it hard to see the signal of interest at 20 kHz. The additional processing gains of the later filters will "dig" the signal out of the noise so that it is visible. 
+Below is the frequency spectrum at the Cordic output. The dither signal and its image are clearly visible, but it hard to see the signal of interest at 20 kHz. The additional processing gains of the later filters will "dig" the signal out of the noise so that it is visible. There appears to be a spur at the proper frequency, but if examine closely this is too high in frequency. When these plots are created with matplotlib and before they are converted to a static .png image, they can be zoomed. There is no significant signal at 20 kHz.
 
 ![pcordic4](pictures/rxsim/cordic4.png)
 
@@ -105,7 +105,7 @@ Below is the frequency spectrum at the CIC output. The dither signal and a spur 
 
 ### VARCIC Output
 
-Below is the frequency spectrum at the VARCIC output. The signal of interest is now obvious. The response of the two CIC filters is clearly visible. Since this signal will be fed to a sharper FIR filter which decimates by 8, only the fairly flat region from -48 kHz to +48 kHz will eventually matter. One idea is to just eliminate the FIR filter and always tune the LO close to the signal of interest so that real the signal of interest is in the flat part of the CIC response. The additional bandwidth which rolls off is kept and used for visualization. Pictures of SDR# software appear to show this in action.  
+Below is the frequency spectrum at the VARCIC output. The signal of interest is now obvious. The response of the two CIC filters is clearly visible. Since this signal will be fed to a sharper FIR filter which decimates by 8, only the fairly flat region from -48 kHz to +48 kHz will eventually matter. One idea is to just eliminate the FIR filter and always tune the LO close to the signal of interest so that the signal of interest is in the flat part of the CIC response. The additional bandwidth which rolls off is kept and used for visualization. Pictures of SDR# software appear to show this in action.  
 
 
 ![pvarcic4](pictures/rxsim/varcic4.png)
@@ -123,7 +123,7 @@ Below is the frequency spectrum at the CIC output. It is harder to tell if there
 
 ### VARCIC Output
 
-Below is the frequency spectrum a the VARCIC output. Again, signal averages for equivalent frequency ranges with no true signal are roughly the same as the 14-bit configuration. 
+Below is the frequency spectrum at the VARCIC output. Again, signal averages for equivalent frequency ranges with no true signal are roughly the same as the 14-bit configuration. 
 
 
 ![pvarcic5](pictures/rxsim/varcic5.png)
