@@ -57,6 +57,9 @@ Please refer to the [original openHPSDR protocol](http://svn.tapr.org/filedetail
 | 0x16 | [31:0] | If present, RX12 NCO Frequency in Hz |
 | 0x2b | [31:24] | Predistortion subindex |
 | 0x2b | [19:16] | Predistortion |
+| 0x3b | [31:24] | AD9866 SPI cookie, must be 0x06 to write |
+| 0x3b | [20:16] | AD9866 SPI address |
+| 0x3b | [7:0] | AD9866 SPI data |
 | 0x3c | [31:24] | I2C1 cookie, must be 0x06 to write |
 | 0x3c | [23] | I2C1 stop at end (0=continue, 1=stop) |
 | 0x3c | [22:16] | I2C1 target chip address |
