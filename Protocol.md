@@ -31,7 +31,6 @@ Please refer to the [original openHPSDR protocol](http://svn.tapr.org/filedetail
 | 0x00 | [25:24] | Speed (00=48kHz, 01=96kHz, 10=192kHz, 11=384kHz) |
 | 0x00 | [23:17] | Open Collector Outputs on Penelope or Hermes |
 | 0x00 | [12] | Hardware AGC (0=off, 1=on) |
-| 0x00 | [11] | LNA Gain MSB, to be changed |
 | 0x00 | [10] | VNA fixed RX Gain (0=-6dB, 1=+6dB) |
 | 0x00 | [6:3] | Number of Receivers (0000=1 to max 1011=12) |
 | 0x00 | [2] | Duplex (0=off, 1=on) |
@@ -49,7 +48,8 @@ Please refer to the [original openHPSDR protocol](http://svn.tapr.org/filedetail
 | 0x09 | [18] | Q5 switch external PTT in low power mode |
 | 0x09 | [15:0] | VNA reserved |
 | 0x0a | [22] | PureSignal (0=disable, 1=enable) |
-| 0x0a | [4:0] | LNA[4:0] |
+| 0x0a | [6] | See LNA gain section below |
+| 0x0a | [5:0] | LNA[5:0] gain |
 | 0x12 | [31:0] | If present, RX8 NCO Frequency in Hz |
 | 0x13 | [31:0] | If present, RX9 NCO Frequency in Hz |
 | 0x14 | [31:0] | If present, RX10 NCO Frequency in Hz |
@@ -72,6 +72,10 @@ Please refer to the [original openHPSDR protocol](http://svn.tapr.org/filedetail
 | 0x3d | [7:0] | I2C2 data |
 | 0x3f | [31:0] | Extended Write Data |
 
+
+### LNA Gain
+
+When bit 6 at address 0x0a is set, then LNA LNA[5:0] is passed directly to the AD9866 for full -12dB (0) to +48dB (60) gain range. When bit 6 is not set, Hermes backwards compatibility is selected. Only gain levels from -12dB to +20dB are available. The value LNA[4:0] is 32 bits of attenuation to match the Hermes, where 0 is no attenuation (+19dB) and 32 is maximum attenuation (-12dB). The Hermes has +20dB of gain by default which is attenuated by the step attenuator. Address 0x0a bit 5 selects whether the step attenuator is on (1) or off (0). If the step attenuator is off, the Hermes-Lite will default to +20dB of LNA gain. 
 
 ### Additional Command and Control
 
