@@ -299,3 +299,7 @@ Before operating, make sure your transistors are well heat sinked. Also, the PA 
 
 
 ## Input Output
+
+[Hermes-Lite2 schematics](http://www.hermeslite.com) dated April 23 2017 or later show connections for CW key in, PTT in, CW out, TX inhibit and Radio ID type on the Input Output page. You may only stuff the components required for those IO blocks. The IO blocks for LVDS and external clock reference do not need to be stuffed as they are not yet enabled.
+
+The PA temperature sensor is enabled. This requires stuffing U13 and U18 as well as surrounding components. Use 0 Ohm resistors or jumpers for D8 and D9. These are not required for the onboard analog channels.
