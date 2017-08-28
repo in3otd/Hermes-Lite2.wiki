@@ -60,8 +60,23 @@ According to [this application note](http://www.psemi.com/pdf/app_notes/an27.pdf
 
 ### Remove OpAmp from Current and Temperature Sense Paths
 
-This is to be added. This modification is not required for correct operation or bias setting.
+To extend the range of the current sensor as well as decrease offsets, it is recommended to remove the opamp U18 from the current sense path to the slow ADC. See [this thread](https://groups.google.com/d/msg/hermes-lite/-631q5bFQ8M/fX1Z3B_kAwAJ) for more details. In later versions of the Hermes-Lite 2, there will be no opamp buffer between the current sensor and the slow ADC.
 
+The opamp buffer is also not needed in the temperature sensor path. In later versions of the Hermes-Lite 2, there will be no opamp buffer in the temperature sensor path so that U18 can be exchanged for a smaller 2 opamp IC. 
+
+At peak power, the current sensor is still not providing accurate readings. The precision sense resistor may be lowered in laters versions of the Hermes-Lite 2. This is a tradeoff between precision and range. 
+
+Current readings during RX are bogus. Software will filter these out. 
+
+Temperature readings are not accurate to 0.1C. Software will use a coarser resolution so that there is not as much temperature bounce. According to the datasheet, Q6 may benefit from a decouping capacitor near Q6 power and qround. This will be added in later versions of the Hermes-Lite 2.
+
+For now, beta3 testers desiring possibly more precise current measurements especially at the top of the range can lift or even break off pin 8 of U18 as shown below and connect a jumper from U18 *pad* 8 to U18 pin 10. Likewise, to more closely match later versions of the Hermes-Lite 2, pin 14 of U18 can be lifted or broken off and the jumper from U18 *pad* 14 to DB19 can be installed.  
+
+![](development/mod3.jpg)
+
+### Adjust Brightness of MagicJack Ethernet LEDs
+
+To be deterimined.
 
 
 
