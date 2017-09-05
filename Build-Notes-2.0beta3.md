@@ -64,19 +64,23 @@ To extend the range of the current sensor as well as decrease offsets, it is rec
 
 The opamp buffer is also not needed in the temperature sensor path. In later versions of the Hermes-Lite 2, there will be no opamp buffer in the temperature sensor path so that U18 can be exchanged for a smaller 2 opamp IC. 
 
-At peak power, the current sensor is still not providing accurate readings. The precision sense resistor may be lowered in laters versions of the Hermes-Lite 2. This is a tradeoff between precision and range. 
-
 Current readings during RX are bogus. Software will filter these out. 
 
 Temperature readings are not accurate to 0.1C. Software will use a coarser resolution so that there is not as much temperature bounce. According to the datasheet, Q6 may benefit from a decouping capacitor near Q6 power and qround. This will be added in later versions of the Hermes-Lite 2.
 
-For now, beta3 testers desiring possibly more precise current measurements especially at the top of the range can lift or even break off pin 8 of U18 as shown below and connect a jumper from U18 *pad* 8 to U18 pin 10. Likewise, to more closely match later versions of the Hermes-Lite 2, pin 14 of U18 can be lifted or broken off and the jumper from U18 *pad* 14 to DB19 can be installed.  
+For now, beta3 testers desiring possibly more precise current measurements especially at the top of the range can lift or even break off pin 8 of U18 as shown below and connect a jumper from U18 *pad* 8 to U18 pin 10. Likewise, to more closely match later versions of the Hermes-Lite 2, pin 14 of U18 can be lifted or broken off and the jumper from U18 *pad* 14 to DB19 can be installed. If not FWD/REV power mseasurements are desired, then U18 can be removed entirely.
+
+Future versions of the Hermes-Lite 2 will have similar connections to the schematic in [this post](https://groups.google.com/d/msg/hermes-lite/-631q5bFQ8M/vZuBPcjzBgAJ) with the values changed to R108=270Ohm, R109=1KOhm, R111=0Ohm jumper and B93=100pF. Also, R112 and B95 will not be installed. Resistors are 1%. The resistor divider network for the current measurements requires software to scale the value read by (1270/1000). This allows a maximum Vipa of 3.25*(1270/1000) = 4.13V to be read by the slow ADC. This corresponds to a maximum current of 4.13/50/.04 = 2.065A to be registered. Typically, we see no more than about 1.85A used by the PA.
+
+
 
 ![](development/mod3.jpg)
 
 ### Adjust Brightness of MagicJack Ethernet LEDs
 
-To be deterimined.
+See [this post](https://groups.google.com/d/msg/hermes-lite/4s9wzStwCyY/4t9T7F57BgAJ). Future versions of the Hermes-Lite 2 will use this modification but both R133 and R134 will be 270 Ohm to reuse other BOM lines. This modification changes the ethernet MDIO address and requires firmware 20170904 or later. Also, you can't use later firmware without this modification. If you want to use newer firmware without this mod, see firmware/ethernet/mdio.v and remove the BETA3 ifdef.
+
+
 
 
 
