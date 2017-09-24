@@ -1,10 +1,10 @@
 # Hermes-Lite2 Releases
 
-The Hermes-Lite 2 is an entirely open source and open hardware project. This includes not only the source files, but the tools used to design the Hermes-Lite as well as all production files. Full releases are found on [github](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases). Because this project is entirely open source and open hardware, there are several ways to realize a Hermes-Lite 2. A goal of this project is explore and pursue new and inexpensive ways to have open hardware manufactured in small batches.
+The Hermes-Lite 2 is an entirely open source and open hardware project. This includes not only the source files, but the tools used to design the Hermes-Lite as well as all production files. Full releases are found on [github](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases). Because this project is entirely open source and open hardware, there are several ways to realize a Hermes-Lite 2. A goal of this project is to explore and pursue new and inexpensive ways to have open hardware manufactured in small batches.
 
 ## Group Buys
 
-If you can find at least 4 other people who would like a Hermes-Lite 2 or assembled Hermes-Lite 2, you can organize your own group buy. Please check or post to the [Hermes-Lite Google Group](https://groups.google.com/forum/#!forum/hermes-lite) if you desire to participate in a group buy. For self-organized group buys, the group buy policies are as defined by the organizer.
+If you can find at least 4 other people who would like a Hermes-Lite 2 PCB or assembled Hermes-Lite 2, you can organize your own group buy. Please check or post to the [Hermes-Lite Google Group](https://groups.google.com/forum/#!forum/hermes-lite) if you desire to participate in a group buy. For self-organized group buys, the group buy policies are as defined by the organizer.
 
 From time to time, I will organize group buys. We will establish a small insurance pool to help cover costs of any defective boards. Group buy details will be posted on the [Hermes-Lite Google Group](https://groups.google.com/forum/#!forum/hermes-lite).
 
@@ -16,7 +16,7 @@ The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/ma
 
 ### Assembled Units
 
-The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) also include a .zip file ready to be submitted to a PCB and assembly house for full turnkey production. See the README.txt file in the release directories. In particular, see the beta3 release for more details. Again, www.elecrow.com was the assembly house of choice. For a volume of 5 units, each Hermes-Lite 2 cost about $165. This includes PCB, all parts, assembly and shipping.
+The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) also include a .zip file ready to be submitted to an assembly house for full turnkey production. See the README.txt file in the release directories. In particular, see the [beta3 release](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) for more details. Again, www.elecrow.com has been the assembly house of choice. For a volume of 5 units, each Hermes-Lite 2 costs about $165. This includes PCB, all parts, assembly and shipping.
 
 ## Crowd Funding
 
