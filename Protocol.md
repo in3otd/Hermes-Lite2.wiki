@@ -91,6 +91,29 @@ The extended address, EADDR, is the location to which the extended write data, b
 
 To save FPGA resources but provide general write access to I2C, low-level commands are created in software for the I2C as specified in the memory map.
 
+Hermes-lite looks for any change in band or mox and sends the change as an 8 bit byte. The change can occur from ptt, CW input, Band change or frequency excursion beyond a band edge. Hermes-lite will send an 8 bit byte to reflect the event. The user should program the PC radio software to send the appropriate information. Bit 7 is reserved to indicate the MOX and is set from ptt or CW keying. As an example if the filters are bandpass and used for both TX and RX, the data set in the PC Radio could be as follows.
+
+Transmit filters ... Receive filters
+76543210    Bits     76543210
+--------             --------
+10000001 (160M)      00000001 (160M)
+
+A change to 160M band would result in 00000001 being sent from HL on I2C to the filter set. Pressing ptt will send 10000001 i.e. the same filter but with MOX set and releasing ptt will send 00000001.
+
+In the case of A low pass TX filter being cascaded with an high pass RX filter to form a bandpass both the TX and RX filter info need to be sent and can be coded into the the 8 bit word as follows.
+
+Transmit filters ... Receive filters
+76543210             76543210
+--------             --------
+10010001 (160M)      00010001 (160M)
+ TX. RX.              TX. RX.
+
+Bit7 = MOX, Bits 6,5,4 = Tx LPF, Bit 3 = User info, Bits 2,1,0 = Rx HPF.
+
+In this case the filter set will decode the data  to extract bits 2..0 to extract an HPF receive filter ranging from 0 to 7 decimal and similarly the Tx LPF is selected from bits 6..4 again giving a possible 8 filters (0 to 7). The MOX state is selected from bit 7 and an additional user bit can be set on bit 3 which can be changed from Rx to Tx or perhaps by band by setting the appropriate bit on the Transmit and receive filters information on the PC radio filter settings screen as presented by powerSDR or pihpsdr or soon on Quisk.
+
+The I2C address used by Hermes-Lite to transmit these commands is 0x20 and are the only data sent from Hermes-Lite to this address so any received I2C signal will be a valid ptt or filter.
+
 
 #### Bias
 
