@@ -88,25 +88,33 @@ The extended address, EADDR, is the location to which the extended write data, b
 
 
 ### I2C
+Command & Control 	Bits 	Description
+C0 	[7] 	
+	[6:1] 	ADDR[5:0]
+	[0] 	MOX (1 = active, 0 = inactive)
+C1 	[7:0] 	DATA[31:24]
+C2 	[7:0] 	DATA[23:16]
+C3 	[7:0] 	DATA[15:8]
+C4 	[7:0] 	DATA[7:0]
 
 To save FPGA resources but provide general write access to I2C, low-level commands are created in software for the I2C as specified in the memory map.
 
 Hermes-lite looks for any change in band or mox and sends the change as an 8 bit byte. The change can occur from ptt, CW input, Band change or frequency excursion beyond a band edge. Hermes-lite will send an 8 bit byte to reflect the event. The user should program the PC radio software to send the appropriate information. Bit 7 is reserved to indicate the MOX and is set from ptt or CW keying. As an example if the filters are bandpass and used for both TX and RX, the data set in the PC Radio could be as follows.
 
-|Transmit filters| ... |Receive filters|  
-|76543210    Bits|     |76543210       |  
-|--------        |     |--------       |  
+| Transmit filters |  | Receive filters |
+| ---------------- | - | -------------- |
+|76543210   | Bits|     76543210       |  
 |10000001 (160M) |     |00000001 (160M)|  
 
 A change to 160M band would result in 0b00000001 being sent from HL on I2C to the filter set. Pressing ptt will send 0b10000001 i.e. the same filter but with MOX set and releasing ptt will send 0b00000001.
 
 In the case of A low pass TX filter being cascaded with an high pass RX filter to form a bandpass both the TX and RX filter info need to be sent and can be coded into the the 8 bit word as follows.
 
-Transmit filters ... Receive filters
-76543210             76543210
---------             --------
-10010001 (160M)      00010001 (160M)
- TX. RX.              TX. RX.
+| Transmit filters |  | Receive filters |
+| ---------------- | - | -------------- |
+| 76543210         |   | 76543210 |
+| 10010001 (160M)  |   | 00010001 (160M) |
+|  __TX _RX        |   | __TX _RX |
 
 Bit7 = MOX, Bits 6,5,4 = Tx LPF, Bit 3 = User info, Bits 2,1,0 = Rx HPF.
 
