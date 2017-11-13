@@ -6,7 +6,7 @@ The Hermes-Lite 2 is an entirely open source and open hardware project. This inc
 
 If you can find at least 4 other people who would like a Hermes-Lite 2 PCB or assembled Hermes-Lite 2, you can organize your own group buy. Please check or post to the [Hermes-Lite Google Group](https://groups.google.com/forum/#!forum/hermes-lite) if you desire to participate in a group buy. For self-organized group buys, the group buy policies are as defined by the organizer.
 
-From time to time, I will organize group buys. We will establish a small insurance pool to help cover costs of any defective boards. Group buy details will be posted on the [Hermes-Lite Google Group](https://groups.google.com/forum/#!forum/hermes-lite).
+From time to time, I will organize group buys. We will establish a small insurance pool to help cover costs of any defective boards. If you are interested in adding your name to the list for future Hermes-Lite 2 group buys, please send e-mail to hermeslite (at) gmail.com. Requests are honored in the order received, and you will be contacted with an opportunity to buy when you name comes up.
 
 ### Printed Circuit Boards Only
 
