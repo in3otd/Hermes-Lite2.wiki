@@ -46,7 +46,7 @@ Throughout the Hermes-Lite 2 schematic, there are connectors prefixed with DB. C
 
 ## Power Connector and Supply
 
-A 2.1mm center pin 5.5mm outer diameter barrel connector is incliuded by default at the front of the Hermes-Lite 2. A similar footprint at the rear is available for an alternate power connector. Both power supply connector footprints support these components:
+A 2.1mm center pin 5.5mm outer diameter barrel connector is included by default at the front of the Hermes-Lite 2. A similar footprint at the rear is available for an alternate power connector. Both power supply connector footprints support these components:
 
  * [PJ-102AH](https://octopart.com/search?q=PJ-102AH) or from [AdaFruit](https://www.adafruit.com/product/373)
  * [PJ-102BH](https://octopart.com/search?q=pj-102bh) for 2.5mm center pin
