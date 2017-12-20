@@ -1,0 +1,67 @@
+# Hermes-Lite 2.0 Program and Test with a Raspberry Pi
+
+This page covers initial programming and testing of a Hermes-Lite 2.0 using only a Raspberry Pi. 
+
+### Install Raspberry Pi Image
+
+ * Download and unzip the custom Raspberry Pi Image from [Google Drive](https://drive.google.com/open?id=1Z3Q8rhqF2H5BDtb_nST1jLiF-YQICKX4).
+ * Copy the Raspberry Pi Image to an SD card, size 4GB or larger. [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/) works well. See the [Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/installation/installing-images/) for more details.
+
+
+### Setup Raspberry Pi
+
+ * Insert the SD card with custom Raspberry Pi Image into your [Raspberry Pi 3 Model B](https://www.elecrow.com/raspberry-pi-3-model-b-p-1647.html).
+ * Connect keyboard, mouse, monitor, power supply and ethernet cable to your Raspberry Pi. Leave the other end of the ethernet cable free. It will connect directly to the Hermes-Lite 2.0. No router or switch is necessary.
+
+ ![](pictures/rpi/rpi1.jpg)
+
+### Connect Raspberry Pi to Hermes-Lite 2.0
+
+ * Use two [5 or 6 pin jumper cables](https://www.elecrow.com/6pin-dualfemale-jumper-wire-200mm-p-463.html) to connect the Raspberry Pi to the Hermes-Lite 2.0.
+ * First row:
+
+| Raspberry Pi Header Pin | Hermes-Lite 2.0 CN1 Pin | 
+| -------------:| -----:|
+| 40 | 1 |
+| 38 | 3 |
+| 36 | 5 |
+| 34 | 7 |
+| 32 | 9 |
+| 30 | NC (hangs over) | 
+
+![](pictures/rpi/rpiconnect1.jpg)
+![](pictures/rpi/rpiconnect3.jpg)
+![](pictures/rpi/rpiconnect2.jpg)
+
+ * Second row:
+
+| Raspberry Pi Header Pin | Hermes-Lite 2.0 CN1 Pin | 
+| -------------:| -----:|
+| 39 | 2 |
+| 37 | 4 |
+| 35 | 6 |
+| 33 | 8 |
+| 31 | 10 |
+| 29 | NC (hangs over) |
+
+![](pictures/rpi/rpiconnect4.jpg)
+![](pictures/rpi/rpiconnect6.jpg)
+![](pictures/rpi/rpiconnect5.jpg)
+
+ * Connect Ethernet and Power to Hermes-Lite 2.0 as shown below. The Hermes-Lite 2.0 can use a [barrel connector 12V power supply](https://www.elecrow.com/12v2a-acdc-power-adapter-with-cable-p-683.html).
+
+![](pictures/rpi/rpiconnect7.jpg)
+
+(A video of the connection process will be posted eventually.)
+
+
+### Execute Test Program on Raspberry Pi
+
+ * Double-click on the desktop icon named Test.
+
+(A video of the test program executio will be posted eventually.)
+
+ * After about 1 minute, you will see "SUCCESS" printed in the terminal. 
+ * Close the terminal window by clicking on the top-right X.
+ * Remove this Hermes-Lite 2.0 and make connections to a new Hermes-Lite 2.0 unit and rerun the test program.
+
