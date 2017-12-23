@@ -17,6 +17,8 @@ This page covers initial programming and testing of a Hermes-Lite 2.0 using only
 
 ## Connect Raspberry Pi to Hermes-Lite 2.0
 
+[YouTube Video](https://www.youtube.com/watch?v=iOxb9QwSIJU) of the connection process.
+
  1. Use two [5 or 6 pin jumper cables](https://www.elecrow.com/6pin-dualfemale-jumper-wire-200mm-p-463.html) to connect the Raspberry Pi to the Hermes-Lite 2.0.
  * First row:
 
@@ -52,12 +54,11 @@ This page covers initial programming and testing of a Hermes-Lite 2.0 using only
 
  ![](pictures/rpi/rpiconnect7.jpg)
 
- (A video of the connection process will be posted eventually.)
-
-
 ## Execute Test Program on Raspberry Pi
 
- 1. Double-click on the desktop icon named Test. (A video of the test program executio will be posted eventually.)
+[YouTube Video](https://www.youtube.com/watch?v=ZKLnnlEtApE) of test execution.
+
+ 1. Double-click on the desktop icon named Test.
  1. After about 1 minute, you will see "SUCCESS" printed in the terminal. 
  1. Close the terminal window by clicking on the top-right X.
  1. Remove this Hermes-Lite 2.0 and make connections to a new Hermes-Lite 2.0 unit and rerun the test program.
