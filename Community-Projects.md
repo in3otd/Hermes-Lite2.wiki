@@ -1,0 +1,26 @@
+
+# Hermes-Lite 2.x Community Projects
+
+## Hardware
+
+ * [N2ADR's Companion Filter Board](http://james.ahlstrom.name/index.html)
+ * [JI1UDD's CompactTRX with Power Control, Filters, and Audio Codec](https://github.com/ji1udd/Hermes-Lite2/tree/CompactTRX)
+ * [ZL2APV's Diode-Switched Filter Board](https://github.com/radi8/HL_TX-RX_Filters)
+ * [EA4GPZ's Hardrock-50 Amp Setup](http://destevez.net/2018/01/interfacing-the-hardrock-50-hf-amplifier-to-the-hermes-lite-2)
+ * [F6ITU's Alexi2C Board](https://github.com/F6ITU/Alexi2C)
+
+
+## Software
+
+ * [N2ADR's Quisk Software](http://james.ahlstrom.name/quisk)
+ * [M0NNB's Spark SDR Software](http://www.ihopper.org/radio)
+ * [JI1UDD's CompactTRX with piHPSDR Customization](https://github.com/ji1udd/Hermes-Lite2/tree/CompactTRX)
+
+
+## Test and Measurement
+
+ * [IN3OTD's Experiments, Tests and Measurements](http://www.qsl.net/in3otd/ham_radio/Hermes-Lite/Hermes-Lite.html)
+ * Also see the [Performance Tests](Performance-Test) page 
+
+
+
