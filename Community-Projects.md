@@ -12,6 +12,8 @@
 
 ## Software
 
+The Hermes-Lite 2.0 is compatible with openHPSDR software for basic usage. The list below is of software that is actively developed for the Hermes-Lite 2.0.
+
  * [N2ADR's Quisk Software](http://james.ahlstrom.name/quisk)
  * [M0NNB's Spark SDR Software](http://www.ihopper.org/radio)
  * [JI1UDD's CompactTRX with piHPSDR Customization](https://github.com/ji1udd/Hermes-Lite2/tree/CompactTRX)
