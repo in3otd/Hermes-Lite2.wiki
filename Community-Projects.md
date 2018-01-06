@@ -3,7 +3,7 @@
 
 ## Hardware
 
- * [N2ADR's Companion Filter Board](http://james.ahlstrom.name/index.html)
+ * [N2ADR's Companion Filter Board](http://james.ahlstrom.name/hl2filter)
  * [JI1UDD's CompactTRX with Power Control, Filters, and Audio Codec](https://github.com/ji1udd/Hermes-Lite2/tree/CompactTRX)
  * [ZL2APV's Diode-Switched Filter Board](https://github.com/radi8/HL_TX-RX_Filters)
  * [EA4GPZ's Hardrock-50 Amp Setup](http://destevez.net/2018/01/interfacing-the-hardrock-50-hf-amplifier-to-the-hermes-lite-2)
