@@ -1,6 +1,10 @@
+This page covers how to setup a Hermes-Lite 2.0 and get it on the air! If you don't yet have a Hermes-Lite 2.0, please see the [Releases](Releases) wiki page. See the main [Hermes-Lite Web Page](http://www.hermeslite.com) for links to the latest schematics, BOM and production files.
+
 # Hand-Installed Components and Add-Ons
 
-Hermes-Lite 2 components not installed by the assembly house are marked DNI (Do Not Install) on the schematic. Some of these components must be hand installed to complete the Hermes-Lite 2. Some may be installed to enable optional functionality. This page documents these hand installed components. 
+Hermes-Lite 2 components not installed by the assembly house are marked DNI (Do Not Install) on the schematic. Some of these components must be hand installed to complete the Hermes-Lite 2. Some may be installed to enable optional functionality. This section documents these hand installed components. 
+
+Please see the [HL2 Build Completion](https://youtu.be/L_8KbabSFZ0) video for more help.
 
 ## TX Transmit Balun
 
@@ -15,9 +19,10 @@ The B62152A4X30 core conducts and there have been problems when using enamel wir
  * [7*0.2 ptfe wire](https://www.wires.co.uk/acatalog/cu_sp_ptfe.html)
  * [Solid silver wire 22AWG FPE](https://www.ebay.com/p/solid-silver-wire-22-awg-fpe-insulation-teflon-dielectric-500-feet/1740729388?_trksid=p2047675.l2644)
 
-Transformer pin-out
 
-![Transformer pin-out](https://16866925358202169909.googlegroups.com/attach/1f88eb60d259e/HL2_T3_Pinout.png?part=0.1&view=1&vt=ANaJVrFwHcHf8wDTA-xdOmmv181VZXEIM-VjgffyhN9AmVC1zaCby-qLDoPVcDLcWnSPzR5CX3w6wI_KaBxgTURHSFh4B1XSEu6jv6WbhwtH2PxI1gWw7OM)
+### Transformer Pin-Out
+
+![](https://16866925358202169909.googlegroups.com/attach/1f88eb60d259e/HL2_T3_Pinout.png?part=0.1&view=1&vt=ANaJVrFwHcHf8wDTA-xdOmmv181VZXEIM-VjgffyhN9AmVC1zaCby-qLDoPVcDLcWnSPzR5CX3w6wI_KaBxgTURHSFh4B1XSEu6jv6WbhwtH2PxI1gWw7OM)
 
 ## RF and Clock Connectors
 
@@ -48,6 +53,14 @@ There may be other compatible relays on AliExpress or Ebay with a common footpri
 
 Throughout the Hermes-Lite 2 schematic, there are connectors prefixed with DB. Common 0.1 inch connectors may be used as needed in these locations. For DB1, DB12 and DB13, there is enough room allocated for a ribbon cable connector to be used. In many places, Arduino stackable headers may be used. Besides AliExpress and Ebay, a good variety of 0.1 inch connectors may be found at [Pololu](https://www.pololu.com/category/19/connectors).
 
+
+# Enclosure and Power Supply
+
+The Hermes-Lite 2 is typically sold as an assembled board. The user must provide an enclosure, adequete PA heat sinking and power.
+
+Please see the [HL2 Build Completion](https://youtu.be/L_8KbabSFZ0) video for more help.
+
+
 ## Power Connector and Supply
 
 A 2.1mm center pin 5.5mm outer diameter barrel connector is included by default at the front of the Hermes-Lite 2. A similar footprint at the rear is available for an alternate power connector. Both power supply connector footprints support these components:
@@ -56,7 +69,9 @@ A 2.1mm center pin 5.5mm outer diameter barrel connector is included by default 
  * [PJ-102BH](https://octopart.com/search?q=pj-102bh) for 2.5mm center pin
  * [OSTTC020162](https://octopart.com/search?q=osttc020162) for terminal block, installed sideways
 
-TODO: Add power supply options
+A power supply capable of at least 2A is recommended. A list of low noise brands and suppliers is being compiled. 
+
+An inexpensive source of cable with the correct barrel connector is your local thrift store. I bought a $0.99 wall wart with the correct connector, but off the cable and attached a standard PowerPole connector to the other end. Now my Hermes-Lite 2.0 is compatible with all my shack batteries and power supplies.
 
 ## Enclosure
 
@@ -66,10 +81,6 @@ The recommended and tested enclosure for the Hermes-Lite 2 is brand SZOMK model 
  * [Ebay](https://www.ebay.com/itm/Aluminium-Enclosure-Box-for-Electronic-Instrument-DIY-Project-150-106-55mm-/172974561580?var=&hash=item284616592c) unknown finish
  * [AliExpress](https://www.aliexpress.com/store/product/10-pieces-silver-color-hot-selling-aluminum-industrial-case-for-electronics-pcb-size-55-106-150/505449_32589228296.html)
 
-## Programmer
-
-Early adopters of the Hermes-Lite 2 will need an [Altera USB Blaster](https://www.ebay.com/itm/altera-Mini-Usb-Blaster-Cable-For-CPLD-FPGA-NIOS-JTAG-Altera-Programmer/200943750380?hash=item2ec92e4cec:g:YyMAAOSw0fhXieqQ) programming cable to update the FPGA firmware. These are available from many sources found if one searches for [Altera USB Blaster](http://lmgtfy.com/?q=altera+usb+blaster). 
-
 ## Hardware
 
 There are 5 larger mounting holes on the Hermes-Lite 2 PCB. The four near each corner are for optional mounting in custom enclosures. The one near the PA is to provide some mechanical pressure between the PCB and the enclosure slot to improve thermal dissipation. All five holes are drilled 3.3mm diameter for standard fit of M3 size hardware. Only M3 screws with smaller heads, such as [cheesehead](http://www.metrication.com/engineering/fastener.html), should be used at the four corners as there is limited clearance. Other similar hardware, including M2.5, M2 or imperial, may be used. 
@@ -78,5 +89,32 @@ A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw i
 
 
 
+# Setup and Software
 
+You must set the bias current for the Hermes-Lite 2.0 PA. This is done via software and you can use either [Quisk](http://james.ahlstrom.name/quisk) or [Spark SDR Software](http://www.ihopper.org/radio). 
+
+For basic operation, the Hermes-Lite 2.0 is compatible with all software supporting the openHPSDR protocol 1.
+
+## Quisk Setup
+
+Please see the [HL2 Quisk Setup](https://youtu.be/1pPbQplSBoo) video.
+
+## Quisk PA Bias
+
+Please see the [HL2 Quisk PA Bias]( https://youtu.be/mEUiqmx37L8) video.
+
+
+# Firmware Update
+
+The assembled Hermes-Lite 2.0 comes with the latest firmware preinstalled. When the Hermes-Lite 2.0 firmware is updated, you may want to flash your unit with the latest version. Currently, this can be done with either a Altera USB Blaster or a Raspberry PI.
+
+TODO: Add video and Quartus programming tools install instructions
+
+## USB Blaster Clone
+
+This [Altera USB Blaster](https://www.ebay.com/itm/altera-Mini-Usb-Blaster-Cable-For-CPLD-FPGA-NIOS-JTAG-Altera-Programmer/200943750380?hash=item2ec92e4cec:g:YyMAAOSw0fhXieqQ) programming cable may be used to update the FPGA firmware. These are available from many sources found if one searches for [Altera USB Blaster](http://lmgtfy.com/?q=altera+usb+blaster). There are a variety of units, but the least expensive ones in the $3 to $7 range work fine.
+
+## Raspberry Pi
+
+Please see the [Raspberry Pi Test](Raspberry-Pi-Test) page for details on how to program and test a Hermes-Lite 2.0 with only a Raspberry Pi.  
 

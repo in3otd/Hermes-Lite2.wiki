@@ -2,6 +2,8 @@
 
 The Hermes-Lite 2 is an entirely open source and open hardware project. This includes not only the source files, but the tools used to design the Hermes-Lite as well as all production files. Full releases are found on [github](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases). Because this project is entirely open source and open hardware, there are several ways to realize a Hermes-Lite 2. A goal of this project is to explore and pursue new and inexpensive ways to have open hardware manufactured in small batches.
 
+Do not be concerned if a release name includes the word beta. The Hermes-Lite 2.0 has been released starting with beta2 at the end of 2016. All beta versions will be supported in the future. The term beta is used for a functioning unit, similar to what is described [here](https://www.centercode.com/blog/2014/03/how-ibm-and-google-shaped-the-term-beta/).
+
 ## Group Buys
 
 From time to time, I will organize group buys. We will establish a small insurance pool to help cover costs of any defective boards. If you are interested in adding your name to the list for future Hermes-Lite 2 group buys, please send e-mail to hermeslite (at) gmail.com. Requests are honored in the order received, and you will be contacted with an opportunity to buy when your name comes up.
