@@ -3,11 +3,11 @@ Hermes-Lite 2.x Wiki
 
 This Wiki is for community documentation of the Hermes-Lite 2.x. See the main [Hermes-Lite Web Page](http://www.hermeslite.com) for the latest links and details.
 
+The [Hermes-Lite 2.0 Getting Started](Hermes-Lite-2.0-Getting-Started) page has information on purchasing, completing and using a Hermes-Lite 2.0.
+
 The [Community Projects](Community-Projects) page links to other Hermes-Lite 2.x related work.
 
 The [Releases](Releases) page contains information regarding the various Hermes-Lite 2 releases and how to realize your own Hermes-Lite 2.
-
-The [Hand Installed Components and Add Ons](Hand-Installed-Components-and-Add-Ons) page lists and describes components a user must hand install on the Hermes-Lite 2 to complete it, as well as other useful but optional add-ons.
 
 The [Raspberry Pi Test](Raspberry-Pi-Test) page describes how to program and test a Hermes-Lite 2.0 with only a Raspberry Pi.
 
