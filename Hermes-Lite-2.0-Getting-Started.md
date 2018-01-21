@@ -71,7 +71,7 @@ A 2.1mm center pin 5.5mm outer diameter barrel connector is included by default 
 
 A power supply capable of at least 2A is recommended. A list of low noise brands and suppliers is being compiled. 
 
-An inexpensive source of cable with the correct barrel connector is your local thrift store. I bought a $0.99 wall wart with the correct connector, but off the cable and attached a standard PowerPole connector to the other end. Now my Hermes-Lite 2.0 is compatible with all my shack batteries and power supplies.
+An inexpensive source of cable with the correct barrel connector is your local thrift store. I bought a $0.99 wall wart with the correct connector, cut off the cable and attached a standard PowerPole connector to the other end. Now my Hermes-Lite 2.0 is compatible with all my shack batteries and power supplies.
 
 ## Enclosure
 
