@@ -53,6 +53,12 @@ There may be other compatible relays on AliExpress or Ebay with a common footpri
 
 Throughout the Hermes-Lite 2 schematic, there are connectors prefixed with DB. Common 0.1 inch connectors may be used as needed in these locations. For DB1, DB12 and DB13, there is enough room allocated for a ribbon cable connector to be used. In many places, Arduino stackable headers may be used. Besides AliExpress and Ebay, a good variety of 0.1 inch connectors may be found at [Pololu](https://www.pololu.com/category/19/connectors).
 
+## AD9866 Heat Sink
+
+The AD9866 may run hot in some builds of the Hermes-Lite 2. There are small heat sinks such as [this](https://www.digikey.com/product-detail/en/assmann-wsw-components/V5618A/AE10819-ND/3511413) or [this](https://www.digikey.com/product-detail/en/assmann-wsw-components/V2017B/AE10837-ND/3511410) which may be used to help cool the AD9866. The size of the AD9866 is 9mm by 9mm, so care must be taken to not short pins if any heat sink that size or larger is used.
+
+A small custom PCB for AD9866 shielding and heat dissipation is planned. It will lay flat on top of the AD9866 and connect to ground at several of the large ground through holes near the AD9866. More details will be posted here and on the Google group once this PCB is designed. 
+
 
 # Enclosure and Power Supply
 
