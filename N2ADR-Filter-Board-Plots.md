@@ -5,13 +5,13 @@ The [N2ADR filter board](http://james.ahlstrom.name/hl2filter/) is designed to w
 
 Here is the response of the various filters measured with a VNA
 
-[![passband_losses](pictures/N2ADR_FB_losses.png)](pictures/N2ADR_FB_losses.png)
+[![passband_losses](pictures/N2ADR_FB_losses.png)](pictures/n2adr/N2ADR_FB_losses.png)
 
 the filters losses in the intended bands are in general below 1 dB.
 
 Here are the same responses over a wider frequency range
 
-[![wideband_losses](pictures/N2ADR_FB_wideband.png)](pictures/N2ADR_FB_wideband.png)
+[![wideband_losses](pictures/N2ADR_FB_wideband.png)](pictures/n2adr/N2ADR_FB_wideband.png)
 
 in the wideband response a little stray coupling can be observed; it reduces the filters ultimate attenuation but it does not cause any issue in practice.
 
