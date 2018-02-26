@@ -19,6 +19,12 @@ The Hermes-Lite 2.0 is a QRP transceiver and achieves 5W out on all HF amateur r
 
 The AD9866 ADC and DAC run at 12-bits. The ADC samples at 76.8MHz. The DAC runs at 153.6MHz to allow for interpolation on the output.
 
+## How many slice receivers are supported?
+
+Currently 3. 
+
+
+
 
 
 
