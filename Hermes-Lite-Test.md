@@ -1,6 +1,31 @@
-# Hermes-Lite 2.0 Program and Test with a Raspberry Pi
+# Hermes-Lite 2.0 Test and Programming 
 
-This page covers initial programming and testing of a Hermes-Lite 2.0 using only a Raspberry Pi. 
+This page covers initial test and programming of an assembled Hermes-Lite 2.0. An Ohm meter and Raspberry Pi are required.
+
+# Before Applying Power
+
+## Visual Inspection
+
+Look for any obvious solder shorts or bridges, misaligned components, or poorly soldered components. In particular, check for tiny balls of solder near or in between the fine pitched leads of U2, U4, U6 and U7.
+
+## Power Supply Shorts
+
+With an Ohm meter, please check that there are no shorts (>500 Ohm) between the following points labeled in the photograph.
+
+ * +3V3 and GND
+ * +2V5 and GND
+ * +1V2 and GND
+ * Vbias and GND
+ * Vsupply and GND
+ * Vop and GND
+ * Vpa and GND
+ * +3V3 and +2V5
+ * +3V3 and +1V2
+ * +2V5 and +1V2
+
+![](pictures/rpi/hl2b5topwithpwr.jpg)
+
+# Program and Test with Raspberry Pi
 
 ## Install Raspberry Pi Image
 
@@ -62,4 +87,6 @@ This page covers initial programming and testing of a Hermes-Lite 2.0 using only
  1. After about 1 minute, you will see "SUCCESS" printed in the terminal. 
  1. Close the terminal window by clicking on the top-right X.
  1. Remove this Hermes-Lite 2.0 and make connections to a new Hermes-Lite 2.0 unit and rerun the test program.
+
+ **IMPORTANT: If programming and test do not complete, remove power from Hermes-Lite 2.0 unit quickly. Do not leave powered up for a long time (>5 minutes) without proper programming.**
 
