@@ -29,7 +29,7 @@ With an Ohm meter, please check that there are no shorts (>500 Ohm) between the 
 
 ## Install Raspberry Pi Image
 
- 1. Download and unzip the custom Raspberry Pi Image from [Google Drive](https://drive.google.com/open?id=1Z3Q8rhqF2H5BDtb_nST1jLiF-YQICKX4).
+ 1. Download and unzip the custom Raspberry Pi Image from [Google Drive](https://drive.google.com/open?id=1wXvYsaYZPWQQ4ibhnTNHxahmu-Yempe7).
  1. Copy the Raspberry Pi Image to an SD card, size 4GB or larger. [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/) works well. See the [Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/installation/installing-images/) for more details.
 
 
