@@ -29,7 +29,7 @@ With an Ohm meter, please check that there are no shorts (>500 Ohm) between the 
 
 ## Install Raspberry Pi Image
 
- 1. Download and unzip the custom Raspberry Pi Image from [Google Drive](https://drive.google.com/open?id=1wXvYsaYZPWQQ4ibhnTNHxahmu-Yempe7).
+ 1. Download and unzip the custom Raspberry Pi Image from [Google Drive](https://drive.google.com/open?id=15pXUk9ipJmGmpdBDUlmyRJd_6WA-EqvG).
  1. Copy the Raspberry Pi Image to an SD card, size 4GB or larger. [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/) works well. See the [Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/installation/installing-images/) for more details.
 
 
@@ -79,14 +79,35 @@ With an Ohm meter, please check that there are no shorts (>500 Ohm) between the 
 
  ![](pictures/rpi/rpiconnect7.jpg)
 
-## Execute Test Program on Raspberry Pi
+## Execute Program and Test on Raspberry Pi
+
+Since the YouTube video was created, an additional 10cm wire has been added to the test to act as an antenna. See the next section for details on this antenna. Please also add this antenna during this Program and Test step. 
 
 [YouTube Video](https://www.youtube.com/watch?v=ZKLnnlEtApE) of test execution.
 
- 1. Double-click on the desktop icon named Test.
+ 1. Double-click on the desktop icon named Program and Test.
  1. After about 1 minute, you will see "SUCCESS" printed in the terminal. 
  1. Close the terminal window by clicking on the top-right X.
  1. Remove this Hermes-Lite 2.0 and make connections to a new Hermes-Lite 2.0 unit and rerun the test program.
 
  **IMPORTANT: If programming and test do not complete, remove power from Hermes-Lite 2.0 unit quickly. Do not leave powered up for a long time (>5 minutes) without proper programming.**
+
+
+
+# Retest with Raspberry Pi
+
+If your unit has been programmed but needs to be retested, please follow this procedure.
+
+To make the test more consistent, please connect a temporary receive antenna to the Hermes-Lite 2.0 unit during the test. This antenna is a 10cm single conductor copper wire with 3mm of insulation removed. For the test, insert the end with insulation removed into the PCB as shown below. 
+
+![](pictures/rpi/rpiconnect8.jpg)
+![](pictures/rpi/rpiconnect9.jpg)
+
+For retest, you do not need to connect the wires from the Raspberry Pi to the Hermes-Lite 2.0. Only power and ethernet cable must be connected.
+
+ 1. Double-click on the desktop icon named Retest.
+ 1. After about 30 seconds, you will see "SUCCESS" printed in the terminal. 
+ 1. Close the terminal window by clicking on the top-right X.
+ 1. Remove this Hermes-Lite 2.0 and power, connect the next Hermes-Lite 2.0, apply power and run Retest
+
 
