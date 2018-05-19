@@ -10,7 +10,7 @@ Look for any obvious solder shorts or bridges, misaligned components, or poorly 
 
 ## Power Supply Shorts
 
-With an Ohm meter, please check that there are no shorts (>500 Ohm) between the following points labeled in the photograph.
+With an Ohm meter, please check that there are no shorts (should measure >500 Ohm) between the following points labeled in the photograph.
 
  * +3V3 and GND
  * +2V5 and GND
