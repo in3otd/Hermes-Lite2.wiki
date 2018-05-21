@@ -121,7 +121,7 @@ Please see the [HL2 Quisk PA Bias]( https://youtu.be/mEUiqmx37L8) video.
 
 The assembled Hermes-Lite 2.0 comes with the latest firmware preinstalled. When the Hermes-Lite 2.0 firmware is updated, you may want to flash your unit with the latest version. Currently, this can be done with either a Altera USB Blaster or a Raspberry PI.
 
-TODO: Add video and Quartus programming tools install instructions
+Please see the [HL2 Firmware Update]( https://youtu.be/5m2kUmod0yQ) video.
 
 ## USB Blaster Clone
 
