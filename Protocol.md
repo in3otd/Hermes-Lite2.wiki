@@ -48,7 +48,7 @@ Please refer to the [original openHPSDR protocol](http://svn.tapr.org/filedetail
 | 0x09 | [19] | Onboard PA (0=off, 1=on) |
 | 0x09 | [18] | Q5 switch external PTT in low power mode |
 | 0x09 | [15:8] | I2C filter setting during RX (Not implemented yet) |
-| 0x0a | [7:0]  | I2C filter setting during TX (Not implemented yet) |
+| 0x09 | [7:0]  | I2C filter setting during TX (Not implemented yet) |
 | 0x0a | [22] | PureSignal (0=disable, 1=enable) |
 | 0x0a | [6] | See LNA gain section below |
 | 0x0a | [5:0] | LNA[5:0] gain |
