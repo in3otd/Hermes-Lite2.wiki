@@ -44,9 +44,11 @@ Please refer to the [original openHPSDR protocol](http://svn.tapr.org/filedetail
 | 0x08 | [31:0] | If present, RX7 NCO Frequency in Hz |
 | 0x09 | [31:24] | Hermes TX Drive Level
 | 0x09 | [23] | VNA mode (0=off, 1=on) |
+| 0x09 | [22] | Alex manual mode (0=off, 1=on) (Not implemented yet) |
 | 0x09 | [19] | Onboard PA (0=off, 1=on) |
 | 0x09 | [18] | Q5 switch external PTT in low power mode |
-| 0x09 | [15:0] | VNA reserved |
+| 0x09 | [15:8] | I2C filter setting during RX (Not implemented yet) |
+| 0x0a | [7:0]  | I2C filter setting during TX (Not implemented yet) |
 | 0x0a | [22] | PureSignal (0=disable, 1=enable) |
 | 0x0a | [6] | See LNA gain section below |
 | 0x0a | [5:0] | LNA[5:0] gain |
@@ -87,41 +89,17 @@ Since the Hermes-Lite2 does not include an audio codec, there is no use for the 
 The extended address, EADDR, is the location to which the extended write data, base address 0x3f, will be written. This reserves space for possible future expansion. The extended address space does not overlap with the base address space. The extended memory map will be added as needed.
 
 
-### I2C
-Command & Control 	Bits 	Description
-C0 	[7] 	
-	[6:1] 	ADDR[5:0]
-	[0] 	MOX (1 = active, 0 = inactive)
-C1 	[7:0] 	DATA[31:24]
-C2 	[7:0] 	DATA[23:16]
-C3 	[7:0] 	DATA[15:8]
-C4 	[7:0] 	DATA[7:0]
+### Filter Selection
 
-To save FPGA resources but provide general write access to I2C, low-level commands are created in software for the I2C as specified in the memory map.
+The Hermes-Lite 2 uses I2C to communicate with a companion filter board. Software can always use the low-level I2C interface and write any desired I2C command to a custom companion filter board. To support some integration with PowerSDR and other software, the Hermes-Lite 2 will also translate some protocol 1 filter selection commands into appropriate I2C commands for an attached MCP23008 I2C to 8-bit parallel port bus expander at address 0x20.
 
-Hermes-lite looks for any change in band or mox and sends the change as an 8 bit byte. The change can occur from ptt, CW input, Band change or frequency excursion beyond a band edge. Hermes-lite will send an 8 bit byte to reflect the event. The user should program the PC radio software to send the appropriate information. Bit 7 is reserved to indicate the MOX and is set from ptt or CW keying. As an example if the filters are bandpass and used for both TX and RX, the data set in the PC Radio could be as follows.
+Standard mode is enabled when Alex manual mode enabled is off, the default. See the memory map above to identify the Alex manual mode enabled bit. In this mode, the firmware sends the 7 bits of "Open Collector Outputs on Penelope or Hermes" as specified in the above memory map. These 7 bits map to bits GP6:GP0 on the MCP23008. These bits stay the same during TX and RX. These bits are only updated when software sends a new "Open Collector Outputs on Penelope or Hermes" value. The MCP23008 GP7 will be 1 during transmit, 0 during receive. (GP7 is not yet implemented.) 
 
-| Transmit filters |  | Receive filters |
-| ---------------- | - | -------------- |
-|76543210   | Bits|     76543210       |  
-|10000001 (160M) |     |00000001 (160M)|  
+When Alex manual mode is enabled, Alex HPF, LPF and various other Alex control bits are repurposed to create an 8-bit TX and another 8-bit RX filter selection setting. See "I2C Filter setting selection" in the above memory map. The 8-bit RX setting is sent to the MCP23008 as GP7:GP0 during RX, and the 8-bit TX setting is sent during TX. It is up to software and the companion filter board to define a meaning for each bit. Some example are described below.
 
-A change to 160M band would result in 0b00000001 being sent from HL on I2C to the filter set. Pressing ptt will send 0b10000001 i.e. the same filter but with MOX set and releasing ptt will send 0b00000001.
+If a user wants bit 7 to indicate TX or RX, bit 7 must be set in the TX setting and cleared in the RX setting. 
 
-In the case of A low pass TX filter being cascaded with an high pass RX filter to form a bandpass both the TX and RX filter info need to be sent and can be coded into the the 8 bit word as follows.
-
-| Transmit filters |  | Receive filters |
-| ---------------- | - | -------------- |
-| 76543210         |   | 76543210 |
-| 10010001 (160M)  |   | 00010001 (160M) |
-|  __TX _RX        |   | __TX _RX |
-
-Bit7 = MOX, Bits 6,5,4 = Tx LPF, Bit 3 = User info, Bits 2,1,0 = Rx HPF.
-
-In this case the filter set will decode the data  to extract bits 2..0 to extract an HPF receive filter ranging from 0 to 7 decimal and similarly the Tx LPF is selected from bits 6..4 again giving a possible 8 filters (0 to 7). The MOX state is selected from bit 7 and an additional user bit can be set on bit 3 which can be changed from Rx to Tx or perhaps by band by setting the appropriate bit on the Transmit and receive filters information on the PC radio filter settings screen as presented by powerSDR or pihpsdr or soon on Quisk.
-
-The I2C address used by Hermes-Lite to transmit these commands is 0x20 and are the only data sent from Hermes-Lite to this address so any received I2C signal will be a valid ptt or filter.
-
+If a user wants both HPF and LPF selection (instead of one hot filter selection), then a user can define bits 6:4 as a 1 of 8 HPF selection and bits 3:0 as a 1 of 16 LPF selection.
 
 #### Bias
 
