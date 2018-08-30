@@ -85,7 +85,7 @@ There may be other compatible relays on AliExpress or Ebay with a common footpri
 
 The kitted Hermes-Lite 2.0 partial builds include a TR relay and CW key jack. Install these as pictured below.
 
-[![hl2b7](pictures/hl2b7conn.jpg)](pictures/hl2b7.jpg)
+[![hl2b7](pictures/hl2b7.jpg)](pictures/hl2b7.jpg)
 
 
 ## 0.1 Inch Daughter Board Connectors
