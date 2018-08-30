@@ -9,7 +9,7 @@ If you obtained one of the partially assembled Hermes-Lite 2.0 units, you can st
 
 # Hand-Installed Components and Add-Ons
 
-Hermes-Lite 2 components not installed by the assembly house are marked DNI (Do Not Install) on the schematic. Some of these components must be hand installed to complete the Hermes-Lite 2. Some may be installed to enable optional functionality. This section documents these hand installed components. 
+Hermes-Lite 2 components not installed by the assembly house are marked DNI (Do Not Install) on the [schematic](https://github.com/softerhardware/Hermes-Lite2/raw/master/hardware/hl/hermeslite.pdf) and [BOM](https://github.com/softerhardware/Hermes-Lite2/raw/master/hardware/hl/bom/bom.standard.pdf). Some of these components must be hand installed to complete the Hermes-Lite 2. Some may be installed to enable optional functionality. This section documents these hand installed components. 
 
 Please see the [HL2 Build Completion](https://youtu.be/L_8KbabSFZ0) video for more help.
 
@@ -31,6 +31,22 @@ The B62152A4X30 core conducts and there have been problems when using enamel wir
 
 ![](https://16866925358202169909.googlegroups.com/attach/1f88eb60d259e/HL2_T3_Pinout.png?part=0.1&view=1&vt=ANaJVrFwHcHf8wDTA-xdOmmv181VZXEIM-VjgffyhN9AmVC1zaCby-qLDoPVcDLcWnSPzR5CX3w6wI_KaBxgTURHSFh4B1XSEu6jv6WbhwtH2PxI1gWw7OM)
 
+### Kit
+
+The kitted Hermes-Lite 2.0 partial builds include wire with high temperature insulation and the [B62152A4X30](https://octopart.com/search?q=B62152A4X30) core. To complete this, first use no more than *14cm* of the wire for four turns through the core. See the picture below. On the bottom side of the core where the wires protrude, you should count three wires looping through the core. On the other side of the core where no wires protrude, you should count four wires looping through the core.
+
+[![txbalun0](pictures/txbalun0.jpg)](pictures/txbalun0.jpg)
+
+One way to complete the TX balun is to solder the two single loops first to the center power through hole as seen below. These wires should be no more than *3.5cm* in length each.
+
+[![txbalun1](pictures/txbalun1.jpg)](pictures/txbalun1.jpg)
+
+Next, install the core with the four turn secondary wires going through the two holes farthest from the edge as seen below. One of the primary turns will go up through the left hole of the core, down the right hole and into the right hole of the PCB. The other primary turn will go up through the right hole of the core, down the left hole and into the left hole of the PCB.
+
+[![txbalun2](pictures/txbalun2.jpg)](pictures/txbalun2.jpg)
+
+
+
 ## RF and Clock Connectors
 
 There are various RF and clock connectors which may be installed depending on which (if any) external clock options are desired and which companion filter card is used. These are prefixed on the schematic with RF or CL. The expectation is that most builders will use edge mount SMA connectors.
@@ -47,6 +63,14 @@ The edge mount footprints are also wide enough to accommodate BNC edge mount con
 
 The optional uFL connectors on the Hermes-Lite2 are designed to use part [73412-0112](https://www.adafruit.com/product/1661). Although a surface mount part, it may be hand soldered.
 
+### Kit
+
+The kitted Hermes-Lite 2.0 partial builds include two SMA connectors. These can be installed edge mounted as shown below for the low power TX connector and the RX/TX main connector. The middle RX connector is optional. *Only install the SMA connectors if you will not use the N2ADR companion filter card.*
+
+[![hl2b7conn](pictures/hl2b7conn.jpg)](pictures/hl2b7conn.jpg)
+
+For builds that use the N2ADR companion filter card, a single row header as pictured in the next section. See the N2ADR comapnion filter card wiki page for more details.
+
 ## Transmit/Receive Relay
 
 The relay K2 may be installed to use the Hermes-Lite 2 with inline lowpass filters for transmit or to support some companion filter cards. Compatible relays are:
@@ -56,6 +80,13 @@ The relay K2 may be installed to use the Hermes-Lite 2 with inline lowpass filte
  * [NA-3W-K](https://octopart.com/search?q=NA-3W-K)
 
 There may be other compatible relays on AliExpress or Ebay with a common footprint. Note that a lower 3.3V is used for K2 on the Hermes-Lite 2.
+
+### Kit
+
+The kitted Hermes-Lite 2.0 partial builds include a TR relay and CW key jack. Install these as pictured below.
+
+[![hl2b7](pictures/hl2b7conn.jpg)](pictures/hl2b7.jpg)
+
 
 ## 0.1 Inch Daughter Board Connectors
 
@@ -70,7 +101,7 @@ A small custom PCB for AD9866 shielding and heat dissipation is planned. It will
 
 # Enclosure and Power Supply
 
-The Hermes-Lite 2 is typically sold as an assembled board. The user must provide an enclosure, adequete PA heat sinking and power.
+The Hermes-Lite 2 is typically sold as only a partially assembled board. The user must provide an enclosure, adequete PA heat sinking and power.
 
 Please see the [HL2 Build Completion](https://youtu.be/L_8KbabSFZ0) video for more help.
 
@@ -83,9 +114,15 @@ A 2.1mm center pin 5.5mm outer diameter barrel connector is included by default 
  * [PJ-102BH](https://octopart.com/search?q=pj-102bh) for 2.5mm center pin
  * [OSTTC020162](https://octopart.com/search?q=osttc020162) for terminal block, installed sideways
 
-A power supply capable of at least 2A is recommended. A list of low noise brands and suppliers is being compiled. 
+A 11V to 16V power supply capable of at least 2A is recommended. A list of low noise brands and suppliers is being compiled. 
 
 An inexpensive source of cable with the correct barrel connector is your local thrift store. I bought a $0.99 wall wart with the correct connector, cut off the cable and attached a standard PowerPole connector to the other end. Now my Hermes-Lite 2.0 is compatible with all my shack batteries and power supplies.
+
+### Kit 
+
+The kit includes the proper barrel connector for the Hermes-Lite 2. Connect +12VDC and GND as pictured below. 
+
+[![power](pictures/power.jpg)](pictures/power.jpg)
 
 ## Enclosure
 
@@ -103,10 +140,12 @@ There are 5 larger mounting holes on the Hermes-Lite 2 PCB. The four near each c
 A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw is recommended to provide the mechanical pressure for thermal dissipation. This requires drilling a countersunk hole in your enclosure, but can be done in a way that keeps the bottom of the enclosure flat and smooth. Apply some thermal grease on the bottom edge of the PCB near the PA that contacts with the enclosure to further improve thermal dissipation. 
 
 
+[![screw](pictures/screw.jpg)](pictures/screw.jpg)
+
 
 # Setup and Software
 
-You must set the bias current for the Hermes-Lite 2.0 PA. This is done via software and you can use either [Quisk](http://james.ahlstrom.name/quisk) or [Spark SDR Software](http://www.ihopper.org/radio). 
+You must set the bias current for the Hermes-Lite 2.0 PA. This is done via software and you can use either [Quisk](http://james.ahlstrom.name/quisk) or [Spark SDR Software](http://www.ihopper.org/radio). Thanks to N2ADR, there is also a [simple standalone program](http://james.ahlstrom.name/hl2setup/) to set the PA bias.
 
 For basic operation, the Hermes-Lite 2.0 is compatible with all software supporting the openHPSDR protocol 1.
 
