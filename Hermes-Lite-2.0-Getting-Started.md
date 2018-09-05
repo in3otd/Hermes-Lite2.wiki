@@ -13,6 +13,12 @@ Hermes-Lite 2 components not installed by the assembly house are marked DNI (Do 
 
 Please see the [HL2 Build Completion](https://youtu.be/L_8KbabSFZ0) video for more help.
 
+### Kit
+
+The kitted Hermes-Lite 2.0 partial builds with N2ADR companion filter card include the parts seen below. These must be hand installed.
+
+[![kitparts](pictures/kitparts.jpg)](pictures/kitparts.jpg)
+
 ## TX Transmit Balun
 
 T3 must be hand installed to complete the onboard PA. Two cores have been tested:
@@ -69,7 +75,7 @@ The kitted Hermes-Lite 2.0 partial builds include two SMA connectors. These can 
 
 [![hl2b7conn](pictures/hl2b7conn.jpg)](pictures/hl2b7conn.jpg)
 
-For builds that use the N2ADR companion filter card, a single row header as pictured in the next section. See the N2ADR comapnion filter card wiki page for more details.
+For builds that use the N2ADR companion filter card, a single row header as pictured in the next section. See the N2ADR comapnion filter card section for more details.
 
 ## Transmit/Receive Relay
 
@@ -141,6 +147,25 @@ A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw i
 
 
 [![screw](pictures/screw.jpg)](pictures/screw.jpg)
+
+## N2ADR Companion Filter Card
+
+Pictured below is the N2ADR companion filter card. If you have the kit, please install the 7 relays, phono plug for external PA TR switching, 2 SMA connectors, power sense toroid and the edge connector. The main RX/TX RF connector is nearest the power sense toroid. The second RF connector is low power TX out. 
+
+[![filterboard1](pictures/filterboard1.jpg)](pictures/filterboard1.jpg)
+
+Also, assemble the jumper board which consist of the small shorting PCB and the 2x20 pin female header. When installing the two 1x20 pin male headers, one on the HL2 and one on the filter card, it is easiest to do this when held together by this jumper board assembly.
+
+Below is the power sense toroid winding. There are ten turns of the enamel wire and one single white wire through the center when attached to the PCB. 
+
+[![filterwinding](pictures/filterwinding.jpg)](pictures/filterwinding.jpg)
+
+A completed Hermes-Lite 2.0 and N2ADR companion filter card in the recommended enclosre are pictured below.
+
+[![hl2complete](pictures/hl2complete.jpg)](pictures/hl2complete.jpg)
+
+For best accuracy, calibrate the power meter against a known reference with repeated readings. In Quisk this is under Config->Your Radio->Hardware->Power meter calibration. A similar calibration table can be made and/or used in Spark SDR.
+
 
 
 # Setup and Software
