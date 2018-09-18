@@ -39,11 +39,11 @@ The B62152A4X30 core conducts and there have been problems when using enamel wir
 
 ### Kit
 
-The kitted Hermes-Lite 2.0 partial builds include wire with high temperature insulation and the [B62152A4X30](https://octopart.com/search?q=B62152A4X30) core. To complete this, first use no more than *14cm* of the wire for four turns through the core. See the picture below. On the bottom side of the core where the wires protrude, you should count three wires looping through the core. On the other side of the core where no wires protrude, you should count four wires looping through the core.
+The kitted Hermes-Lite 2.0 partial builds include wire with high temperature insulation and the [B62152A4X30](https://octopart.com/search?q=B62152A4X30) core. To complete this, use about *14 to 16cm* of the wire for four turns through the core. Measure the amount of wire you received and budget accordingly. See the picture below. On the bottom side of the core where the wires protrude, you should count three wires looping through the core. On the other side of the core where no wires protrude, you should count four wires looping through the core.
 
 [![txbalun0](pictures/txbalun0.jpg)](pictures/txbalun0.jpg)
 
-One way to complete the TX balun is to solder the two single loops first to the center power through hole as seen below. These wires should be no more than *3.5cm* in length each.
+One way to complete the TX balun is to solder the two single loops first to the center power through hole as seen below. These wires should be about *3.5 to 4.5cm* in length each.
 
 [![txbalun1](pictures/txbalun1.jpg)](pictures/txbalun1.jpg)
 
@@ -150,7 +150,9 @@ A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw i
 
 ## N2ADR Companion Filter Card
 
-Pictured below is the N2ADR companion filter card. If you have the kit, please install the 7 relays, phono plug for external PA TR switching, 2 SMA connectors, power sense toroid and the edge connector. The main RX/TX RF connector is nearest the power sense toroid. The second RF connector is low power TX out. 
+Pictured below is the N2ADR companion filter card. If you have the kit, please install the 7 relays, phono plug for external PA TR switching, 2 SMA connectors, power sense toroid and the edge connector. The main RX/TX RF connector is nearest the power sense toroid. The second RF connector is low power TX out.
+
+Note that some of the phono plugs shipped with the kit are intentionally a tight fit. First insert the rear (farthest from the edge) pin in the proper hole as far as it will go. Then, rock the front pins including the two plastic tabs into their respective holes. You may need to apply a little pressure towards the rear pin but everything will snap into place. 
 
 [![filterboard1](pictures/filterboard1.jpg)](pictures/filterboard1.jpg)
 
