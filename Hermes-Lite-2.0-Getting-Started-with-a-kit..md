@@ -13,6 +13,7 @@ The parts above are:
 6. High temperature insulation wire
 7. ???
 8. TX Transmit Balun
-9. A 2.1mm center pin 5.5mm outer diameter barrel connector
-10. barrel connector
-11. SMA connectors
+9. ???
+10. A 2.1mm center pin 5.5mm outer diameter barrel connector
+11. barrel connector
+12. SMA connectors
