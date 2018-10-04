@@ -18,6 +18,7 @@ The parts above are:
 11. barrel connector
 12. SMA connectors
 
+## Before You Get Started
 To complete this build you will need the following parts.  A case with standoffs and screws, AD9866 heat sink, transistor heat sink with mounting screws, and a 12v power supply.
 
 Tools needed are a soldering iron, screw drivers, and a drill.
