@@ -2,4 +2,4 @@ This page covers how to setup a Hermes-Lite 2.0 and get it on the air! If you do
 
 The kitted Hermes-Lite 2.0 partial builds with N2ADR companion filter card include the parts seen below. These must be hand installed.
 
-[![kitparts](pictures/kitparts.jpg)](pictures/kitparts.jpg)
+[![kitparts](http://broadley.org/hermes-lite-kit-parts.png)](http://broadley.org/hermes-lite-kit-parts.png)
