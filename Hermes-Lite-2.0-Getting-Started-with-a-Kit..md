@@ -24,6 +24,8 @@ Tools needed are a soldering iron, screw drivers, and a drill.
 
 To use this radio you'll need an ethernet network and computer.  For voice work you'll need a headset and/or speakers and microphone to connect to your computer.  Direct support of a CW key is provided.
 
+##Installing the TX transmit Balun
+
 To connect the TX transmit balun please note the pinout:
 
 ![](https://16866925358202169909.googlegroups.com/attach/1f88eb60d259e/HL2_T3_Pinout.png?part=0.1&view=1&vt=ANaJVrFwHcHf8wDTA-xdOmmv181VZXEIM-VjgffyhN9AmVC1zaCby-qLDoPVcDLcWnSPzR5CX3w6wI_KaBxgTURHSFh4B1XSEu6jv6WbhwtH2PxI1gWw7OM)
