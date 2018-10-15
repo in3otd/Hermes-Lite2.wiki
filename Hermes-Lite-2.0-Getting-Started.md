@@ -182,7 +182,11 @@ Please see the [HL2 Quisk Setup](https://youtu.be/1pPbQplSBoo) video.
 
 ## Quisk PA Bias
 
-Please see the [HL2 Quisk PA Bias]( https://youtu.be/mEUiqmx37L8) video.
+Please see the [HL2 Quisk PA Bias](https://youtu.be/mEUiqmx37L8) video.
+
+## PowerSDR
+
+Please see the [HL2 PowerSDR Setup](https://youtu.be/97UZi8qYAKM) video.
 
 
 # Firmware Update
