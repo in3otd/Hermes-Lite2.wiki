@@ -16,6 +16,8 @@ The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/ma
 
 The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) also contain the files bom.standard.pdf and hermeslite.pdf. These are the BOM and schematic files used to assemble a Hermes-Lite 2. Although it is a challenging build with many surface mount components, others have built the Hermes-Lite 2 by hand. As seen from the BOM, parts cost will range from $160 to $190 dollars. Please refer to the build notes on the [wiki](https://github.com/softerhardware/Hermes-Lite2/wiki) for guidance with your build. You may have to refer to build notes from past releases to find all the required information.
 
+See the [interactive BOM](http://www.hermeslite.com/hl2b7-ibom.html) for help with hand assembly.
+
 ### Assembled Units
 
 The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) also include a .zip file ready to be submitted to an assembly house for full turnkey production. See the README.txt file in the release directories. In particular, see the [beta3 release](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) for more details. Again, www.elecrow.com has been the assembly house of choice. For a volume of 5 units, each Hermes-Lite 2 costs about $165. This includes PCB, all parts, assembly and shipping.
