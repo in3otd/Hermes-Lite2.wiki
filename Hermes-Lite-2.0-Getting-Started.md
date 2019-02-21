@@ -193,11 +193,16 @@ Please see the [HL2 PowerSDR Setup](https://youtu.be/97UZi8qYAKM) video.
 
 The assembled Hermes-Lite 2.0 comes with the latest firmware preinstalled. When the Hermes-Lite 2.0 firmware is updated, you may want to flash your unit with the latest version. Currently, this can be done with either a Altera USB Blaster or a Raspberry PI.
 
-Please see the [HL2 Firmware Update]( https://youtu.be/5m2kUmod0yQ) video.
 
 ## USB Blaster Clone
 
 This [Altera USB Blaster](https://www.ebay.com/itm/altera-Mini-Usb-Blaster-Cable-For-CPLD-FPGA-NIOS-JTAG-Altera-Programmer/200943750380?hash=item2ec92e4cec:g:YyMAAOSw0fhXieqQ) programming cable may be used to update the FPGA firmware. These are available from many sources found if one searches for [Altera USB Blaster](http://lmgtfy.com/?q=altera+usb+blaster). There are a variety of units, but the least expensive ones in the $3 to $7 range work fine.
+
+If using an Altera USB Blaster or clone with Quartus software please see the [HL2 Firmware Update]( https://youtu.be/5m2kUmod0yQ) video.
+
+A genuine Altera USB Blaster Rev B dates 2004 has been reported to work too as well as later Rev C units.
+
+Quartus version 14 and above are only compatible with 64 bit Windows.  So if you are using 32 Bit windows then you will probably need to choose V13.1.
 
 ## Raspberry Pi
 
