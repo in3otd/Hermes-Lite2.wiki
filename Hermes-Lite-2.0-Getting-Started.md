@@ -225,18 +225,18 @@ These LEDs operate in two modes. When software has connected to a HL2 and enable
 ### Run Mode
 
 1. Run Mode or Idle Mode Network Subsystem
-  1. Off. See the Idle Mode section below.
-  1. On indicates that software has established a connection with the HL2 and set the HL2 to run mode.
-  1. Flahing. See the Idle Mode section below.
+  2. Off. See the Idle Mode section below.
+  2. On indicates that software has established a connection with the HL2 and set the HL2 to run mode.
+  2. Flahing. See the Idle Mode section below.
 1. Transmit
-  1. Off indicates the HL2 is not transmitting.
-  1. On indicates the HL2 is transmitting.
+  2. Off indicates the HL2 is not transmitting.
+  2. On indicates the HL2 is transmitting.
 1. ADC Good Level
-  1. Off indicates the HL2 ADC is seeing less than 75% of the available range.
-  1. On indicates the HL2 ADC is seeing more than 75% of the available range. Adjust the LNA to see this LED on or flashing occasionally.
+  2. Off indicates the HL2 ADC is seeing less than 75% of the available range.
+  2. On indicates the HL2 ADC is seeing more than 75% of the available range. Adjust the LNA to see this LED on or flashing occasionally.
 1. ADC Clip
-  1. Off indicates the HL2 ADC is not seeing maximum values.
-  1. On indicates the HL2 ADC is seeing maximum values. Adjust the LNA to to see this LED rarely flash. Occasional flashes, 1-5 very short flashes per second, are okay. 
+  2. Off indicates the HL2 ADC is not seeing maximum values.
+  2. On indicates the HL2 ADC is seeing maximum values. Adjust the LNA to to see this LED rarely flash. Occasional flashes, 1-5 very short flashes per second, are okay. 
 
 ### Idle Mode
 
