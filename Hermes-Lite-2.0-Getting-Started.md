@@ -225,34 +225,34 @@ These LEDs operate in two modes. When software has connected to a HL2 and enable
 ### Run Mode
 
 1. Run Mode or Idle Mode Network Subsystem
-    2. Off. See the Idle Mode section below.
-    2. On indicates that software has established a connection with the HL2 and set the HL2 to run mode.
-    2. Flahing. See the Idle Mode section below.
-1. Transmit
-    2. Off indicates the HL2 is not transmitting.
-    2. On indicates the HL2 is transmitting.
-1. ADC Good Level
-    2. Off indicates the HL2 ADC is seeing less than 75% of the available range.
-    2. On indicates the HL2 ADC is seeing more than 75% of the available range. Adjust the LNA to see this LED on or flashing occasionally.
-1. ADC Clip
-    2. Off indicates the HL2 ADC is not seeing maximum values.
-    2. On indicates the HL2 ADC is seeing maximum values. Adjust the LNA to to see this LED rarely flash. Occasional flashes, 1-5 very short flashes per second, are okay. 
+  * Off. See the Idle Mode section below.
+  * On indicates that software has established a connection with the HL2 and set the HL2 to run mode.
+  * Flahing. See the Idle Mode section below.
+2. Transmit
+  * Off indicates the HL2 is not transmitting.
+  * On indicates the HL2 is transmitting.
+3. ADC Good Level
+  * Off indicates the HL2 ADC is seeing less than 75% of the available range.
+  * On indicates the HL2 ADC is seeing more than 75% of the available range. Adjust the LNA to see this LED on or flashing occasionally.
+4. ADC Clip
+  * Off indicates the HL2 ADC is not seeing maximum values.
+  * On indicates the HL2 ADC is seeing maximum values. Adjust the LNA to to see this LED rarely flash. Occasional flashes, 1-5 very short flashes per second, are okay. 
 
 ### Idle Mode
 
 1. Run Mode or Idle Mode Network Subsystem
-    1. Off indicates a problem with the network subsystem such as no clock.
-    1. On. See Run Mode section above.
-    1. Flashing indicates the network subsystem is up and receiving the 25MHz ethernet phy clock.
-1. IP Assignment
-    1. Off indicates IP assignment failure.
-    1. On indicates IP assignment via DHCP was successful.
-    1. Flashing indicates IP assignment via APIPA or fixed IP was successful. If DHCP was unsuccessful, APIPA assignment will be made after 15 seconds from HL2 power on.
-1. Link speed
-    1. Off indicates no link or communication failure between the FPGA and U4 KSZ9031.
-    1. On indicates 1000Mbs link established.
-    1. Flashing indicates 100Mbs link established.
-1. Radio Subsystem
-    1. Off indicates a problem with the radio subsystem such as no clock from the AD9866 or U6 (VersaClock5 IC) was not programmed successfully.
-    1. On indicates radio subsystem clock is up and operating at the correct frequency.
+  * Off indicates a problem with the network subsystem such as no clock.
+  * On. See Run Mode section above.
+  * Flashing indicates the network subsystem is up and receiving the 25MHz ethernet phy clock.
+2. IP Assignment
+  * Off indicates IP assignment failure.
+  * On indicates IP assignment via DHCP was successful.
+  * Flashing indicates IP assignment via APIPA or fixed IP was successful. If DHCP was unsuccessful, APIPA assignment will be made after 15 seconds from HL2 power on.
+3. Link speed
+  * Off indicates no link or communication failure between the FPGA and U4 KSZ9031.
+  * On indicates 1000Mbs link established.
+  * Flashing indicates 100Mbs link established.
+4. Radio Subsystem
+  * Off indicates a problem with the radio subsystem such as no clock from the AD9866 or U6 (VersaClock5 IC) was not programmed successfully.
+  * On indicates radio subsystem clock is up and operating at the correct frequency.
 
