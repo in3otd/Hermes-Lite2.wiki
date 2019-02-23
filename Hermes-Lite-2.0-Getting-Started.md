@@ -191,12 +191,12 @@ Please see the [HL2 PowerSDR Setup](https://youtu.be/97UZi8qYAKM) video.
 
 # Firmware Update
 
-The assembled Hermes-Lite 2.0 comes with the latest firmware preinstalled. When the Hermes-Lite 2.0 firmware is updated, you may want to flash your unit with the latest version. Currently, this can be done with either a Altera USB Blaster or a Raspberry PI.
+The assembled Hermes-Lite 2.0 comes with the latest gateware preinstalled. When the Hermes-Lite 2.0 gateware is updated, you may want to flash your unit with the latest version. Currently, this can be done with either a Altera USB Blaster or a Raspberry PI.
 
 
 ## USB Blaster Clone
 
-This [Altera USB Blaster](https://www.ebay.com/itm/altera-Mini-Usb-Blaster-Cable-For-CPLD-FPGA-NIOS-JTAG-Altera-Programmer/200943750380?hash=item2ec92e4cec:g:YyMAAOSw0fhXieqQ) programming cable may be used to update the FPGA firmware. These are available from many sources found if one searches for [Altera USB Blaster](http://lmgtfy.com/?q=altera+usb+blaster). There are a variety of units, but the least expensive ones in the $3 to $7 range work fine.
+This [Altera USB Blaster](https://www.ebay.com/itm/altera-Mini-Usb-Blaster-Cable-For-CPLD-FPGA-NIOS-JTAG-Altera-Programmer/200943750380?hash=item2ec92e4cec:g:YyMAAOSw0fhXieqQ) programming cable may be used to update the FPGA gateware. These are available from many sources found if one searches for [Altera USB Blaster](http://lmgtfy.com/?q=altera+usb+blaster). There are a variety of units, but the least expensive ones in the $3 to $7 range work fine.
 
 If using an Altera USB Blaster or clone with Quartus software please see the [HL2 Firmware Update]( https://youtu.be/5m2kUmod0yQ) video.
 
@@ -207,4 +207,52 @@ Quartus version 14 and above are only compatible with 64 bit Windows.  So if you
 ## Raspberry Pi
 
 Please see the [Raspberry Pi Test](Raspberry-Pi-Test) page for details on how to program and test a Hermes-Lite 2.0 with only a Raspberry Pi.  
+
+
+# LEDs
+
+LEDs are described left to right when viewing the front of the Hermes-Lite 2.
+
+## Ethernet Connector CN3
+
+1. Green LED flashes when there is link activity. It is not necessarily activity to or from the Hermes-Lite 2, just activity on the link.
+1. Ambed LED lighs solid when a link is established. It is the same solid color for both 100Mbs and 1000Mbs links.
+
+## Onboard LEDs D2, D3, D4, D5
+
+These LEDs operate in two modes. When software has connected to a HL2 and enabled run, the HL2 is in run mode and is transferring data with the host PC. When in run mode, the HL2 LEDs indicate basic operation information. When no software has connected to the HL2 or the HL@ is first powered up, then the HL2 is in idle mode. When in idle mode, the HL2 LEDs indicate various status.
+
+### Run Mode
+
+1. Mode or Network Subsystem
+  * Off. See the Idle Mode section below.
+  * On indicates that software has established a connection with the HL2 and set the HL2 to run mode.
+  * Flahing. See the Idle Mode section below.
+1. Transmit
+  * Off indicates the HL2 is not transmitting.
+  * On indicates the HL2 is transmitting.
+1. ADC Good Level
+  * Off indicates the HL2 ADC is seeing less than 75% of the available range.
+  * On indicates the HL2 ADC is seeing more than 75% of the available range. Adjust the LNA to see this LED on or flashing occasionally.
+1. ADC Clip
+  * Off indicates the HL2 ADC is not seeing maximum values.
+  * On indicates the HL2 ADC is seeing maximum values. Adjust the LNA to to see this LED rarely flash. Occasional flashes, 1-5 very short flashes per second, are okay. 
+
+### Idle Mode
+
+1. Mode or Network Subsystem
+  * Off indicates a problem with the network subsystem such as no clock.
+  * On. See Run Mode section above.
+  * Flashing indicates the network subsystem is up and receiving the 25MHz ethernet phy clock.
+1. IP Assignment
+  * Off indicates IP assignment failure.
+  * On indicates IP assignment via DHCP was successful.
+  * Flashing indicates IP assignment via APIPA or fixed IP was successful. If DHCP was unsuccessful, APIPA assignment will be made after 15 seconds from HL2 power on.
+1. Link speed
+  * Off indicates no link or communication failure between FPGA and KSZ9031.
+  * On indicates 1000Mbs link established.
+  * Flashing indicates 100Mbs link established.
+1. Radio Subsystem
+  * Off indicates a problem with the radio subsystem such as no clock from the AD9866 or U6 (VersaClock5 IC) was not programmed successfully.
+  * On indicates radio subsystem clock is up and operating at the correct frequency.
 

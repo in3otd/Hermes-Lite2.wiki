@@ -78,7 +78,7 @@ Future versions of the Hermes-Lite 2 will have similar connections to the schema
 
 ### Adjust Brightness of MagicJack Ethernet LEDs
 
-See [this post](https://groups.google.com/d/msg/hermes-lite/4s9wzStwCyY/4t9T7F57BgAJ). Future versions of the Hermes-Lite 2 will use this modification but both R133 and R134 will be 270 Ohm to reuse other BOM lines. This modification changes the ethernet MDIO address and requires firmware 20170904 or later. Also, you can't use later firmware without this modification. If you want to use newer firmware without this mod, see firmware/ethernet/mdio.v and remove the BETA3 ifdef.
+See [this post](https://groups.google.com/d/msg/hermes-lite/4s9wzStwCyY/4t9T7F57BgAJ). Future versions of the Hermes-Lite 2 will use this modification but both R133 and R134 will be 270 Ohm to reuse other BOM lines. This modification changes the ethernet MDIO address and requires gateware 20170904 or later. Also, you can't use later gateware without this modification. If you want to use newer gateware without this mod, see gateware/ethernet/mdio.v and remove the BETA3 ifdef.
 
 
 

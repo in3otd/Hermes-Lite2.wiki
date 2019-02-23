@@ -1,12 +1,12 @@
 
 
-This page presents simulation results for the Hermes-Lite2 receiver. These are simulations of Verilog RTL modules that are used in the FPGA firmware. The intent is to confirm that the Verilog RTL is producing expected results given the finite integers and opportunity for truncation, lost bits and other mistakes in the Verilog RTL. This is not a general DSP modeling methodology as it requires more lines of code and simulation time. Tools such as [NumPy](http://www.numpy.org/) with [SciPy](https://www.scipy.org/), [MATLAB](https://www.mathworks.com/) or [GNU Octave](https://www.gnu.org/software/octave/) are more suitable for high-level DSP algorithm modeling and development.
+This page presents simulation results for the Hermes-Lite2 receiver. These are simulations of Verilog RTL modules that are used in the FPGA gateware. The intent is to confirm that the Verilog RTL is producing expected results given the finite integers and opportunity for truncation, lost bits and other mistakes in the Verilog RTL. This is not a general DSP modeling methodology as it requires more lines of code and simulation time. Tools such as [NumPy](http://www.numpy.org/) with [SciPy](https://www.scipy.org/), [MATLAB](https://www.mathworks.com/) or [GNU Octave](https://www.gnu.org/software/octave/) are more suitable for high-level DSP algorithm modeling and development.
 
 The entirely open source simulation methodology uses [MyHDL](http://myhdl.org/) and Verilog RTL [co-simulation](http://docs.myhdl.org/en/stable/manual/cosimulation.html). The [Icarus Verilog simulator](http://iverilog.icarus.com/) is used to simulate the Hermes-Lite2 Verilog RTL. [NumPy](http://www.numpy.org/) with [SciPy](https://www.scipy.org/) and [pyFFTW](https://hgomersall.github.io/pyFFTW/) as well as [matplotlib](https://matplotlib.org/) are used to create stimuli, check results and create plots. See the end of this wiki page for help on repeating these experiments.
 
 # Maximum Strength Signal
 
-This test presents a full-scale synthesized 5.02 MHz sine wave to the receiver Cordic. The Cordic is tuned to 5 MHz and includes a mixer/multiplier. The complex data from the Cordic is then passed through a fixed decimate by 8 CIC filter and then another variable CIC set to decimate by 12. This corresponds to the Hermes-Lite firmware with a 73.728 MHz clock (may be set to 76.8 for Hermes-Lite2) and 96 kHz receiver bandwidth. 
+This test presents a full-scale synthesized 5.02 MHz sine wave to the receiver Cordic. The Cordic is tuned to 5 MHz and includes a mixer/multiplier. The complex data from the Cordic is then passed through a fixed decimate by 8 CIC filter and then another variable CIC set to decimate by 12. This corresponds to the Hermes-Lite gateware with a 73.728 MHz clock (may be set to 76.8 for Hermes-Lite2) and 96 kHz receiver bandwidth. 
 
 ## 14-Bit CIC to VARCIC Path
 
@@ -132,10 +132,10 @@ Below is the frequency spectrum at the VARCIC output. Again, signal averages for
 
 # Rerun the Simulations
 
-All code required to repeat the results presented is available in the [Hermes-Lite2 github](https://github.com/softerhardware/Hermes-Lite2/tree/master/firmware/sim) repository. A good knowledge of Python, DSP and Verilog RTL is required. Also, the packages mentioned earlier must all be installed. To get started, try,
+All code required to repeat the results presented is available in the [Hermes-Lite2 github](https://github.com/softerhardware/Hermes-Lite2/tree/master/gateware/sim) repository. A good knowledge of Python, DSP and Verilog RTL is required. Also, the packages mentioned earlier must all be installed. To get started, try,
 
 ```
-cd Hermes-Lite2/firmware/sim
+cd Hermes-Lite2/gateware/sim
 test_rx2IQ.py data/sim16_1p0.pkl
 ```
 
