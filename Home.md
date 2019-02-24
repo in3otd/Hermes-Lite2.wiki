@@ -11,8 +11,6 @@ The [Releases](Releases) page contains information regarding the various Hermes-
 
 The [Hermes-Lite Test](Hermes-Lite-Test) page describes how to program and test a Hermes-Lite 2.0 with only a Raspberry Pi and Ohm meter.
 
-The [Build Notes](Build-Notes-2.0beta3) are instructions to help with hardware bring-up and final assembly of the Hermes-Lite 2beta3.
-
 The [Receiver Simulation](Receiver-Simulation) shows simulation results for various receive stages in the FPGA gateware.
 
 The [Performance Tests](Performance-Test) page shares measurements of the Hermes-Lite 2 RX and TX performance.

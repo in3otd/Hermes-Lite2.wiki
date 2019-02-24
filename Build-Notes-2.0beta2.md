@@ -1,4 +1,9 @@
-# Build Notes 2.0beta2
+# DEPRICATED PAGE!!!!
+
+This page is depricated and kept only for historical reference. There have been many changes since beta2. Please see the [Hermes-Lite 2.0 Getting Started](Hermes-Lite-2.0-Getting-Started) for current details.
+
+
+## Build Notes 2.0beta2
 
 These are notes to help those building the Hermes-Lite 2.0beta2 printed circuit board by hand.
 

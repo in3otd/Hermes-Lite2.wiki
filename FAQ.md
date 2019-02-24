@@ -21,10 +21,9 @@ The AD9866 ADC and DAC run at 12-bits. The ADC samples at 76.8MHz. The DAC runs 
 
 ## How many slice receivers are supported?
 
-Currently 3. 
+Currently 4.
 
+## What bandwidth is supported?
 
-
-
-
+Since the Hermes-Lite is intended for amateur radio HF use, large bandwidths are not required. Each receiver supports a maximum of 384 kHz. Raw ADC samples are sent to the host PC periodically so that a good visualiation of the entire HF spectrum can be created. 
 

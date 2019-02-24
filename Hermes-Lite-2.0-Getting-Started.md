@@ -206,7 +206,7 @@ Quartus version 14 and above are only compatible with 64 bit Windows.  So if you
 
 ## Raspberry Pi
 
-Please see the [Raspberry Pi Test](Raspberry-Pi-Test) page for details on how to program and test a Hermes-Lite 2.0 with only a Raspberry Pi.  
+Please see the [Raspberry Pi Test](Hermes-Lite-Test) page for details on how to program and test a Hermes-Lite 2.0 with only a Raspberry Pi.  
 
 
 # LEDs
