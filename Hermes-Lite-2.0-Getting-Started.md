@@ -41,7 +41,24 @@ The B62152A4X30 core conducts and there have been problems when using enamel wir
 
 The kitted Hermes-Lite 2.0 partial builds include wire with high temperature insulation and the [B62152A4X30](https://octopart.com/search?q=B62152A4X30) core. To complete this, use about *14 to 16cm* of the wire for four turns through the core. Measure the amount of wire you received and budget accordingly. See the picture below. On the bottom side of the core where the wires protrude, you should count three wires looping through the core. On the other side of the core where no wires protrude, you should count four wires looping through the core.
 
-[![txbalun0](pictures/txbalun0.jpg)](pictures/txbalun0.jpg)
+Below is the TX balun with 4 loops showing which holes the wire ends should be soldered to. Note that on the bottom of the core you count *3* turns going from hole to hole.
+
+[![txbalun_b3l](pictures/txbalun_b3l.jpg)](pictures/txbalun_b3l.jpg)
+
+Below is a top view of the TX balun with 4 loops. Note that from this side you count *4* turns going from hole to hole.
+
+[![txbalun_t4l](pictures/txbalun_t4l.jpg)](pictures/txbalun_t4l.jpg)
+
+The two single loops are shown below. First is the left and then the right.
+
+[![txbalun_l1l](pictures/txbalun_l1l.jpg)](pictures/txbalun_l1l.jpg)
+
+[![txbalun_r1l](pictures/txbalun_r1l.jpg)](pictures/txbalun_r1l.jpg)
+
+First the four turn loop is wound, then the two single loops in any order. The TX balun with all loops should be soldered snuggly on to the PCB as seen below.
+
+[![hl2b7](pictures/hl2b7.jpg)](pictures/hl2b7.jpg)
+
 
 One way to complete the TX balun is to solder the two single loops first to the center power through hole as seen below. These wires should be about *3.5 to 4.5cm* in length each.
 
@@ -161,6 +178,14 @@ Also, assemble the jumper board which consist of the small shorting PCB and the 
 Below is the power sense toroid winding. There are ten turns of the enamel wire and one single white wire through the center when attached to the PCB. 
 
 [![filterwinding](pictures/filterwinding.jpg)](pictures/filterwinding.jpg)
+
+Below is the power sense toroid installed on the N2ADR filter board.
+
+[![pwr_t10l](pictures/pwr_t10l.jpg)](pictures/pwr_t10l.jpg)
+
+Finally, a single wire (no loops) goes through the center of the power sense toroid as shown below.
+
+[![pwr_1l](pictures/pwr_1l.jpg)](pictures/pwr_1l.jpg)
 
 A completed Hermes-Lite 2.0 and N2ADR companion filter card in the recommended enclosre are pictured below.
 
