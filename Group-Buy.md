@@ -2,9 +2,8 @@
 
 [Makerfabs](http://www.makerfabs.com) is currently running a group buy for the Hermes-Lite 2.0 Build8 and N2ADR companion filter board.
 
-## [Hermes-Lite 2.0](https://www.makerfabs.com/index.php?route=product/product&product_id=614) 
-
-## [N2ADR Companion Filter Card](https://www.makerfabs.com/index.php?route=product/product&product_id=615)
+ * [Hermes-Lite 2.0](https://www.makerfabs.com/index.php?route=product/product&product_id=614) 
+ * [N2ADR Companion Filter Card](https://www.makerfabs.com/index.php?route=product/product&product_id=615)
 
 This is a limited time group buy and will close on April 1. This group buy includes complete assembly of both boards. If you order the N2ADR filter companion card, the 20x2 female connector and small PCB to connect to the HL2 are included but you must solder and assemble those. The enclosure is not included, so you must purchase the recommended enclosure separately or find another way to properly heat sink the PA during transmit. A USB blaster to reprogram the gateware is not included, but the units will be programmed at makerfabs with the latest gateware image. See the [Hermes-Lite 2.0 Getting Started](Hermes-Lite-2.0-Getting-Started) page for more details.
 
