@@ -1,5 +1,4 @@
 
-# Group Buy
 
 [Makerfabs](http://www.makerfabs.com) is currently running a group buy for the Hermes-Lite 2.0 Build8 and N2ADR companion filter board.
 
