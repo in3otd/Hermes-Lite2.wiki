@@ -3,7 +3,9 @@ Hermes-Lite 2.x Wiki
 
 This Wiki is for community documentation of the Hermes-Lite 2.x. See the main [Hermes-Lite Web Page](http://www.hermeslite.com) for the latest links and details.
 
-The [Hermes-Lite 2.0 Getting Started](Hermes-Lite-2.0-Getting-Started) page has information on purchasing, completing and using a Hermes-Lite 2.0. Also see the [FAQ](FAQ) for answers to common questions.
+The [Group Buy](Group-Buy) describes any current group buys to purchase a Hermes-Lite 2.0.
+
+The [Hermes-Lite 2.0 Getting Started](Hermes-Lite-2.0-Getting-Started) page has information on completing and using a Hermes-Lite 2.0. Also see the [FAQ](FAQ) for answers to common questions.
 
 The [Community Projects](Community-Projects) page links to other Hermes-Lite 2.x related work.
 

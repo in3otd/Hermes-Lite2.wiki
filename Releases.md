@@ -14,7 +14,7 @@ About 20% is added to the price to cover a few bad or lost units. So far this ha
 
 ### Printed Circuit Boards Only
 
-The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) include a gerber files ready to be submitted to a PCB fabrication house. Most Hermes-Lite PCB fabrication runs have used www.elecrow.com. All the files are named according to www.elecrow.com requirements. A small batch of 10 Hermes-Lite 2 PCBs from www.elecrow.com typically costs $50. Shipping is another $15 to $30. This works out to a cost of about $7 per board. Other budget PCB fabrication services may be found at [PCB shopper](https://pcbshopper.com/).
+The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) include a gerber files ready to be submitted to a PCB fabrication house. Budget PCB fabrication services may be found at [PCB shopper](https://pcbshopper.com/).
 
 The [release directories](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/hl/releases) also contain the files bom.standard.pdf and hermeslite.pdf. These are the BOM and schematic files used to assemble a Hermes-Lite 2. Although it is a challenging build with many surface mount components, others have built the Hermes-Lite 2 by hand. As seen from the BOM, parts cost will range from $160 to $190 dollars. Please refer to the getting started, test and build notes on the [wiki](https://github.com/softerhardware/Hermes-Lite2/wiki) for guidance with your build. You may have to refer to notes from past releases to find all the required information.
 

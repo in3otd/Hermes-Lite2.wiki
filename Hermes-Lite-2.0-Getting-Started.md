@@ -2,7 +2,7 @@ This page covers how to setup a Hermes-Lite 2.0 and get it on the air! If you do
 
 # RX Only Test and Use
 
-If you obtained one of the partially assembled Hermes-Lite 2.0 units, you can still use it immediately for receive. Completion is only required for transmit and proper RF connectors. Below is a picture of a fresh unit from Elecrow connected just to an antenna, power and ethernet. The antenna is a wire inserted into a through hole for the center pin of the RF3 connector footprint. Software running on a host is skimming FT-8.
+If you obtained one of the partially assembled Hermes-Lite 2.0 units, you can still use it immediately for receive. Completion is only required for transmit and proper RF connectors. Below is a picture of a fresh unit from connected just to an antenna, power and ethernet. The antenna is a wire inserted into a through hole for the center pin of the RF3 connector footprint. Software running on a host is skimming FT-8.
 
 [![hl2justrx](pictures/hl2justrx.jpg)](pictures/hl2justrx.jpg)
 
