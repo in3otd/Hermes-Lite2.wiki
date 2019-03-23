@@ -3,7 +3,7 @@
 
 [Makerfabs](http://www.makerfabs.com) is currently running a group buy for the Hermes-Lite 2.0 Build8 and N2ADR companion filter board.
 
-## [Hermes-Lite 2:0](https://www.makerfabs.com/index.php?route=product/product&product_id=614) 
+## [Hermes-Lite 2.0](https://www.makerfabs.com/index.php?route=product/product&product_id=614) 
 
 ## [N2ADR Companion Filter Card](https://www.makerfabs.com/index.php?route=product/product&product_id=615)
 
