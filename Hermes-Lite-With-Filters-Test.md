@@ -1,19 +1,39 @@
 # Hermes-Lite 2.0 With Filters Test and Programming 
 
-This page covers initial test and programming of an assembled Hermes-Lite 2.0 with N2ADR filter board. An Ohm meter and Raspberry Pi are required.
+This page covers initial test and programming of an assembled Hermes-Lite 2.0 with N2ADR filter board.
+
+
+# Visual Inspection
+
+Look for any obvious solder shorts or bridges, misaligned components, or poorly soldered components. In particular, check for tiny balls of solder near or in between the fine pitched leads of U2, U4, U6 and U7.
+
+# Power Supply Shorts
+
+With an Ohm meter, it is recommended to check that there are no shorts (should measure >500 Ohm) between the following points labeled in the photograph.
+
+ * +3V3 and GND
+ * +2V5 and GND
+ * +1V2 and GND
+ * Vbias and GND
+ * Vsupply and GND
+ * Vop and GND
+ * Vpa and GND
+ * +3V3 and +2V5
+ * +3V3 and +1V2
+ * +2V5 and +1V2
 
 
 # Program and Test with Raspberry Pi
 
 ## Install Raspberry Pi Image
 
- 1. Download and unzip the custom Raspberry Pi Image from NEW IMAGE TO BE POSTED.
+ 1. Download and unzip the [custom Raspberry Pi Image](https://drive.google.com/open?id=1ioBrAwMwL298I_pp6uMTGAmEzrTg4u-v).
  1. Copy the Raspberry Pi Image to an SD card, size 4GB or larger. [BalenaEtcher](https://www.balena.io/etcher/) works well. See the [Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/installation/installing-images/) for more details.
 
 
 ## Setup Raspberry Pi
 
- 1. Insert the SD card with custom Raspberry Pi Image into your [Raspberry Pi 3 Model B](https://www.elecrow.com/raspberry-pi-3-model-b-p-1647.html).
+ 1. Insert the SD card with the custom Raspberry Pi Image into your [Raspberry Pi 3 Model B](https://www.makerfabs.com/Raspberry-Pi-3-Model-B-ARMv8-with-1G-RAM.html ).
  1. Connect keyboard, mouse, monitor, power supply and ethernet cable to your Raspberry Pi. Leave the other end of the ethernet cable free. It will connect directly to the Hermes-Lite 2.0. No router or switch is necessary.
 
  ![](pictures/rpi/rpi1.jpg)
@@ -71,18 +91,34 @@ Shown below is a close up picture of the cable and attenuator.
 
 ![](pictures/rpi/attenuator.jpg)
 
-## Execute Program and Test on Raspberry Pi
+## Program
 
-[YouTube Video](https://www.youtube.com/watch?v=ZKLnnlEtApE) of test execution.
+[YouTube Video](https://www.youtube.com/watch?v=ZKLnnlEtApE) of similar program and test execution.
 
- 1. Double-click on the desktop icon named Program and Test.
- 1. After about 2 minutes, you will see "SUCCESS" printed in the terminal and in the GUI program. 
- 1. Close the program and terminal window by clicking on the top-right X.
- 1. Remove this Hermes-Lite 2.0 and make connections to a new Hermes-Lite 2.0 with N2ADR filters and rerun the test program for the next unit.
+ 1.	Make sure the Hermes-Lite is connected to the Raspberry Pi as described previuosly.
+ 1. Turn power on to the Raspberry Pi.
+ 1. Once the Raspberry Pi has booted, turn power on to the Hermes-Lite 2.0.
+ 1. Double-click on the desktop icon labeled Program.
+ 1. After 20 to 30 seconds, you should see the message below in the terminal window.
+```
+Exit code = 0... Success
+[RPi] closed JTAG
+SUCCESS: Final configure
+```
+ 1. Close the terminal window by clicking on the top-right X.
 
- **IMPORTANT: If programming and test do not complete, remove power from Hermes-Lite 2.0 unit quickly. Do not leave powered up for a long time (>5 minutes) without proper programming.**
+ **IMPORTANT: If programming does not complete within 1 minute, remove power from Hermes-Lite 2.0 unit quickly. Do not leave powered up for a long time (>5 minutes) without proper programming.**
 
-Below is the a successful run of the test program. Any failures will be reported in the GUI.
+
+## Test
+
+ 1. If programming has completed successfully, double-click on the desktop icon labeled Test.
+ 1. Once the GUI opens, click Connect.
+ 1. Check to see that an IP address of 192.168.xxx.xxx was assigned.
+ 1. Click Test.
+ 1. The test will take approximately 90 seconds to execute. The longest part of the test is setting the bias. During that time, you will see messages in the text window just to the right of the Connect button.
+ 1. At the end of the test, any failing tests will be reported in the GUI as well as the terminal window. The final GUI for a successful passing unit is shown below.
+
 
 ![](pictures/rpi/hl2setup.png)
 
@@ -90,16 +126,6 @@ More detailed test output is seen in the terminal window. An example is shown be
 
 ![](pictures/rpi/hl2setupv.png)
 
-
-# Retest with Raspberry Pi
-
-If your unit has been programmed but needs to be retested, please follow this procedure.
-
-For retest, you do not need to connect the wires from the Raspberry Pi to the Hermes-Lite 2.0. Only power and ethernet cable must be connected.
-
- 1. Double-click on the desktop icon named Retest.
- 1. After about 90 seconds, you will see "SUCCESS" printed in the terminal. 
- 1. Close the program and terminal window by clicking on the top-right X.
- 1. Remove this Hermes-Lite 2.0 and power, connect the next Hermes-Lite 2.0 with N2ADR filter board, apply power and run Retest
+Once programmed, you may rerun the test step multiple times without reprogramming if you need to debug any failing tests.
 
 
