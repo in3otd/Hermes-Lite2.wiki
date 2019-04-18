@@ -22,8 +22,7 @@ With an Ohm meter, it is recommended to check that there are no shorts (should m
  * +3V3 and +1V2
  * +2V5 and +1V2
 
-![](pictures/rpi/hl2b5topwithpwr,jpg)
-
+![](pictures/rpi/hl2b5topwithpwr.jpg)
 
 # Program and Test with Raspberry Pi
 
