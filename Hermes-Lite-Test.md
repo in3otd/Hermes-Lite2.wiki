@@ -100,11 +100,11 @@ Shown below is a close up picture of the cable and attenuator.
  1. Once the Raspberry Pi has booted, turn power on to the Hermes-Lite 2.0.
  1. Double-click on the desktop icon labeled Program.
  1. After 20 to 30 seconds, you should see the message below in the terminal window.
-```
-Exit code = 0... Success
-[RPi] closed JTAG
-SUCCESS: Final configure
-```
+    ```
+    Exit code = 0... Success
+    [RPi] closed JTAG
+    SUCCESS: Final configure
+    ```
  1. Close the terminal window by clicking on the top-right X.
 
  **IMPORTANT: If programming does not complete within 1 minute, remove power from Hermes-Lite 2.0 unit quickly. Do not leave powered up for a long time (>5 minutes) without proper programming.**
