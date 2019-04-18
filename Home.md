@@ -11,7 +11,7 @@ The [Community Projects](Community-Projects) page links to other Hermes-Lite 2.x
 
 The [Releases](Releases) page contains information regarding the various Hermes-Lite 2 releases and how to realize your own Hermes-Lite 2.
 
-The [Hermes-Lite Test](Hermes-Lite-Test) and [Hermes-Lite With Filters Test](Hermes-Lite-With-Filters-Test) pages describes how to program and test a Hermes-Lite 2.0 with only a Raspberry Pi and Ohm meter.
+The [Hermes-Lite Test](Hermes-Lite-Test) page describes how to program and test a Hermes-Lite 2.0 with a Raspberry Pi, Ohm meter and loopback cable with attenuator.
 
 The [Receiver Simulation](Receiver-Simulation) shows simulation results for various receive stages in the FPGA gateware.
 
