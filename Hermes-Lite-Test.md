@@ -1,4 +1,4 @@
-# Hermes-Lite 2.0 With Filters Test and Programming 
+# Hermes-Lite 2.0 Test and Programming 
 
 This page covers initial test and programming of an assembled Hermes-Lite 2.0 with N2ADR filter board.
 
@@ -21,6 +21,8 @@ With an Ohm meter, it is recommended to check that there are no shorts (should m
  * +3V3 and +2V5
  * +3V3 and +1V2
  * +2V5 and +1V2
+
+![](pictures/rpi/hl2b5topwithpwr,jpg)
 
 
 # Program and Test with Raspberry Pi
@@ -128,4 +130,5 @@ More detailed test output is seen in the terminal window. An example is shown be
 
 Once programmed, you may rerun the test step multiple times without reprogramming if you need to debug any failing tests.
 
+When done programming and testing the Hermes-Lite 2.0, power off the Hermes-Lite and remove all connections. Connect the next Hermes-Lite to test and power it on. The Raspberry Pi can remain on the entire time.
 
