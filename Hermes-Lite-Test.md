@@ -28,7 +28,7 @@ With an Ohm meter, it is recommended to check that there are no shorts (should m
 
 ## Install Raspberry Pi Image
 
- 1. Download and unzip the [custom Raspberry Pi Image](https://drive.google.com/open?id=1WbyjhIe8P-18q5FJuTXxaWRvE_2-D8R9).
+ 1. Download and unzip the [custom Raspberry Pi Image](https://drive.google.com/open?id=1N8F8ojId98owi9X35IN-GPUHIj28Xnnh).
  1. Copy the Raspberry Pi Image to an SD card, size 4GB or larger. [BalenaEtcher](https://www.balena.io/etcher/) works well. See the [Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/installation/installing-images/) for more details.
 
 
