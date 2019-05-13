@@ -79,7 +79,7 @@ These LEDs operate in two modes. When software has connected to a HL2 and enable
 1. Run Mode or Idle Mode Network Subsystem
   * Off. See the Idle Mode section below.
   * On indicates that software has established a connection with the HL2 and set the HL2 to run mode.
-  * Flahing. See the Idle Mode section below.
+  * Flashing. See the Idle Mode section below.
 2. Transmit
   * Off indicates the HL2 is not transmitting.
   * On indicates the HL2 is transmitting.
