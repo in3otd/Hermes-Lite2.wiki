@@ -216,7 +216,7 @@ Please see the [HL2 PowerSDR Setup](https://youtu.be/97UZi8qYAKM) video.
 
 # Firmware Update
 
-The assembled Hermes-Lite 2.0 comes with the latest gateware preinstalled. When the Hermes-Lite 2.0 gateware is updated, you may want to flash your unit with the latest version. Currently, this can be done with either a Altera USB Blaster or a Raspberry PI.
+The assembled Hermes-Lite 2.0 comes with the latest gateware preinstalled. When the Hermes-Lite 2.0 gateware is updated, you may want to flash your unit with the latest version. Currently, this can be done with either a Altera USB Blaster, a Raspberry PI or Ethernet.  Support for updating via Ethernet requires Gateware version 412 (20190412) or later.
 
 
 ## USB Blaster Clone
