@@ -1,6 +1,6 @@
-# DEPRICATED PAGE!!!!
+# DEPRECATED PAGE!!!!
 
-This page is depricated and kept only for historical reference. There have been many changes since beta3. Please see the [Hermes-Lite 2.0 Getting Started](Hermes-Lite-2.0-Getting-Started) for current details.
+This page is deprecated and kept only for historical reference. There have been many changes since beta3. Please see the [Hermes-Lite 2.0 Getting Started](Hermes-Lite-2.0-Getting-Started) for current details.
 
 
 ## Build Notes 2.0beta3
