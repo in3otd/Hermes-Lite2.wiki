@@ -55,9 +55,15 @@ These LEDs operate in two modes. When software has connected to a HL2 and enable
   * Off indicates a problem with the radio subsystem such as no clock from the AD9866 or U6 (VersaClock5 IC) was not programmed successfully.
   * On indicates radio subsystem clock is up and operating at the correct frequency.
 
+A summary of the LEDs meaning is in the picture below:
+
+[![hl2b8leds](pictures/hl2b8leds.jpg)](pictures/hl2b8leds.jpg)
+
 # Software
 
-For basic operation, the Hermes-Lite 2.0 is compatible with all software supporting the openHPSDR protocol 1. [Quisk](http://james.ahlstrom.name/quisk/) and [SparkSDR](http://www.ihopper.org/radio/) have additional support for the Hermes-Lite, such as setting the PA bias, and are recommended.
+For basic operation, the Hermes-Lite 2.0 is compatible with all software supporting the openHPSDR protocol 1; a specific configuration may be needed to enable the PA output and use the companion filter board. Please refer to the following chapters for detailed instructions.
+
+[Quisk](http://james.ahlstrom.name/quisk/) and [SparkSDR](http://www.ihopper.org/radio/) have additional support for the Hermes-Lite, such as setting the PA bias, and are recommended.
 
 ## Quisk Setup
 
