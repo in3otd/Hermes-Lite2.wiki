@@ -35,7 +35,15 @@ The B62152A4X30 core conducts and there have been problems when using enamel wir
 
 ### Transformer Pin-Out
 
-![](https://16866925358202169909.googlegroups.com/attach/1f88eb60d259e/HL2_T3_Pinout.png?part=0.1&view=1&vt=ANaJVrFwHcHf8wDTA-xdOmmv181VZXEIM-VjgffyhN9AmVC1zaCby-qLDoPVcDLcWnSPzR5CX3w6wI_KaBxgTURHSFh4B1XSEu6jv6WbhwtH2PxI1gWw7OM)
+The T3 transformer pin numbers on the schematic and its PCB thru-hole connections location are shown in the following picture:
+
+[![hl2t3pinout](pictures/hl2t3pinout.png)](pictures/hl2t3pinout.png)
+
+Note that the polarity between primary and secondary is not important, pins 4 and 5 on the primary can be swapped as well as pins 1 and 3 on the secondary.
+
+When using the B62152A4X30 core, with a 4-turns winding and 1 turn plus 1 turn on the other winding the transformer windings connections will look like in the following drawing:
+
+[![hl2t3drawing](pictures/hl2t3drawing.png)](pictures/hl2t3drawing.png)
 
 ### Kit
 
