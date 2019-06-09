@@ -6,64 +6,11 @@ The Hermes-Lite 2.0 requires a 11 to 16 VDC power supply capable of supplying at
 
 A 2.1mm center pin 5.5mm outer diameter barrel connector is expected to supply power to the Hermes-Lite 2.0; the positive terminal must be on the inside connection and the negative (ground) on the outer shell. If you don't have this connector, a inexpensive source of cable with the correct barrel connector is your local thrift store. 
 
-A low noise linear power supply should be used for best results, although many quality switching power supplies can be just as good. One way to test a power supply for noise is to measure the noise floor with no antenna using Quisk at maximum LNA gain of +48dB. A better power supply should result in a lower noise floor. 
-
-# RX Only Test and Use
-
-As an initial test, you can connect your Hermes-Lite 2.0 directly to a long wire antenna and check out receive. Use the 6th pin from the end on the companion card connector for the long wire antenna. A picture without the male header is shown below.
-
-[![hl2justrx](pictures/hl2justrx.jpg)](pictures/hl2justrx.jpg)
-
-# Enclosure
-
-For proper heat dissipation during full power transmit, you must use the recommended enclosure or other means of PA heat sinking. In all cases, do not operate the Hermes-Lite 2.0 if the onboard temperature sensor registers 60 degrees Celsius or higher.
-
-The recommended and tested enclosure for the Hermes-Lite 2 is brand SZOMK model number AK-C-C12. A raw finish (no powder coating) is recommended for best thermal dissipation. These enclosures are available from AliExpress, Ebay and Amazon. Equivalent enclosures can be found by searching for "55\*105\*150 aluminum" or "55\*106\*150 aluminum" on Google. Different permutations of 55\*105\*150 and substituting x for \* will lead to more hits. Note that some makers specify this enclosure at 106mm width and others at 105mm width. Some sources are:
-
- * [Amazon](https://www.amazon.com/15010555mm-5-94-12-16inch-Electronic-Enclousure-Amplifier/dp/B00ZOM3BUK) raw aluminum
- * [Ebay](https://www.ebay.com/itm/Aluminium-Enclosure-Box-for-Electronic-Instrument-DIY-Project-150-106-55mm-/172974561580?var=&hash=item284616592c) unknown finish, MOQ 10
- * [Ebay](https://www.ebay.com/itm/DIY-Project-Aluminium-Enclosure-Box-for-Electronic-Instrument-150-106-55-mm-/253190179267) raw aluminum, MOQ 1
- * [AliExpress](https://www.aliexpress.com/store/product/10-pieces-silver-color-hot-selling-aluminum-industrial-case-for-electronics-pcb-size-55-106-150/505449_32589228296.html)
-
-There is one hole in the PCB near the PA is to provide some mechanical pressure between the PCB and the enclosure slot to improve thermal dissipation. This is a 3.3mm diameter for standard fit of M3 size hardware. Other similar hardware, including M2.5, M2 or imperial, may be used. 
-
-A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw is recommended to provide the mechanical pressure for thermal dissipation. This requires drilling a countersunk hole in your enclosure, but can be done in a way that keeps the bottom of the enclosure flat and smooth. To determine the correct position for this hole, you can slide in and position your Hermes-Lite 2.0 and then use a center punch through the PCB hole to mark on the enclosure where to drill the hole. Finally, apply some thermal grease on the bottom edge of the PCB near the PA that contacts with the enclosure to further improve thermal dissipation. 
-
-[![screw](pictures/screw.jpg)](pictures/screw.jpg)
-
-[![hl2complete](pictures/hl2complete.jpg)](pictures/hl2complete.jpg)
-
-If you fully enclose the Hermes-Lite 2.0, you may need to add a small fan to provide proper ventilation. There are various plans for 3D printer end caps on [github](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/enclosure/endcaps). One preferred way top operate a Hermes-Lite is to just use half of the recommended enclosure for thermal dissipation and no end caps. This allows easy access and viewing of the Hermes-Lite as well as decent airflow. This is what is pictured above. 
-
-The AD9866 may run hot in some builds of the Hermes-Lite 2.0 or at some locations. There are small heat sinks such as [this](https://www.digikey.com/product-detail/en/assmann-wsw-components/V5618A/AE10819-ND/3511413) or [this](https://www.digikey.com/product-detail/en/assmann-wsw-components/V2017B/AE10837-ND/3511410) which may be used to help cool the AD9866. The size of the AD9866 is 9mm by 9mm, so care must be taken to not short pins if any heat sink that size or larger is used. There are [heat sink kits](https://www.frys.com/product/9527972), intended for the Raspberry Pi, which can be repurposed for the Hermes-Lite 2.0. The larger heat sink can be used on the FPGA, and the smaller heat sink can be used on the AD9866.
-
-# Software
-
-For basic operation, the Hermes-Lite 2.0 is compatible with all software supporting the openHPSDR protocol 1. [Quisk](http://james.ahlstrom.name/quisk/) and [SparkSDR](http://www.ihopper.org/radio/) have additional support for the Hermes-Lite, such as setting the PA bias, and are recommended.
-
-## Quisk Setup
-
-Please see the [HL2 Quisk Setup](https://youtu.be/1pPbQplSBoo) video.
-
-## PowerSDR
-
-Please see the [HL2 PowerSDR Setup](https://youtu.be/97UZi8qYAKM) video.
-
-
-# Gateware Update
-
-The Hermes-Lite 2.0 comes with the latest gateware preinstalled. [SparkSDR](http://www.ihopper.org/radio/) or [OpenHPSDR Protocol 1 Programmers](https://github.com/TAPR/OpenHPSDR-Protocol1-Programmers) are used to update the gateware over ethernet. Gateware updates are announced on the [Google Groups](http://www.hermeslite.com) discussion forum and link to more detailed instructions.
-
-# Calibration
-
-The Hermes-Lite must have the proper bias current set for the PA. This is done at the factory. If you wish to reset this, please use [Quisk](http://james.ahlstrom.name/quisk), [SparkSDR](http://www.ihopper.org/radio) or this [simple standalone program](http://james.ahlstrom.name/hl2setup/). Please see the [HL2 Quisk PA Bias](https://youtu.be/mEUiqmx37L8) video for more details.
-
-The forward and reverse power sense uses a default profile. For best accuracy, calibrate the power meter against a known reference with repeated readings. In Quisk this is under Config->Your Radio->Hardware->Power meter calibration. A similar calibration table can be made and/or used in Spark SDR.
-
+A low noise linear power supply should be used for best results, although many quality switching power supplies can be just as good. One way to test a power supply for noise is to measure the noise floor with no antenna using Quisk at maximum LNA gain of +48dB. A better power supply should result in a lower noise floor.
 
 # LEDs
 
-LEDs are described left to right when viewing the front of the Hermes-Lite 2.
+There are several LEDs which provide information about the Ethernet link and board status. From left to right, when viewing the front of the Hermes-Lite 2, there are:
 
 ## Ethernet Connector CN3
 
@@ -72,7 +19,7 @@ LEDs are described left to right when viewing the front of the Hermes-Lite 2.
 
 ## Onboard LEDs D2, D3, D4, D5
 
-These LEDs operate in two modes. When software has connected to a HL2 and enabled run, the HL2 is in run mode and is transferring data with the host PC. When in run mode, the HL2 LEDs indicate basic operation information. When no software has connected to the HL2 or the HL2 is first powered up, then the HL2 is in idle mode. When in idle mode, the HL2 LEDs indicate various status.
+These LEDs operate in two modes. When software has connected to a HL2 and enabled run, the HL2 is in _run mode_ and is transferring data with the host PC. When in run mode, the HL2 LEDs indicate basic operation information. When no software has connected to the HL2 or the HL2 is first powered up, then the HL2 is in _idle mode_. When in idle mode, the HL2 LEDs indicate various status.
 
 ### Run Mode
 
@@ -108,3 +55,53 @@ These LEDs operate in two modes. When software has connected to a HL2 and enable
   * Off indicates a problem with the radio subsystem such as no clock from the AD9866 or U6 (VersaClock5 IC) was not programmed successfully.
   * On indicates radio subsystem clock is up and operating at the correct frequency.
 
+# Software
+
+For basic operation, the Hermes-Lite 2.0 is compatible with all software supporting the openHPSDR protocol 1. [Quisk](http://james.ahlstrom.name/quisk/) and [SparkSDR](http://www.ihopper.org/radio/) have additional support for the Hermes-Lite, such as setting the PA bias, and are recommended.
+
+## Quisk Setup
+
+Please see the [HL2 Quisk Setup](https://youtu.be/1pPbQplSBoo) video.
+
+## PowerSDR
+
+Please see the [HL2 PowerSDR Setup](https://youtu.be/97UZi8qYAKM) video.
+
+# RX Only Test and Use
+
+As an initial test, you can connect your Hermes-Lite 2.0 directly to a long wire antenna and check out receive. Use the 6th pin from the end on the companion card connector for the long wire antenna. A picture without the male header is shown below.
+
+[![hl2justrx](pictures/hl2justrx.jpg)](pictures/hl2justrx.jpg)
+
+# Enclosure
+
+For proper heat dissipation during full power transmit, you must use the recommended enclosure or other means of PA heat sinking. In all cases, do not operate the Hermes-Lite 2.0 if the onboard temperature sensor registers 60 degrees Celsius or higher.
+
+The recommended and tested enclosure for the Hermes-Lite 2 is brand SZOMK model number AK-C-C12. A raw finish (no powder coating) is recommended for best thermal dissipation. These enclosures are available from AliExpress, Ebay and Amazon. Equivalent enclosures can be found by searching for "55\*105\*150 aluminum" or "55\*106\*150 aluminum" on Google. Different permutations of 55\*105\*150 and substituting x for \* will lead to more hits. Note that some makers specify this enclosure at 106mm width and others at 105mm width. Some sources are:
+
+ * [Amazon](https://www.amazon.com/15010555mm-5-94-12-16inch-Electronic-Enclousure-Amplifier/dp/B00ZOM3BUK) raw aluminum
+ * [Ebay](https://www.ebay.com/itm/Aluminium-Enclosure-Box-for-Electronic-Instrument-DIY-Project-150-106-55mm-/172974561580?var=&hash=item284616592c) unknown finish, MOQ 10
+ * [Ebay](https://www.ebay.com/itm/DIY-Project-Aluminium-Enclosure-Box-for-Electronic-Instrument-150-106-55-mm-/253190179267) raw aluminum, MOQ 1
+ * [AliExpress](https://www.aliexpress.com/store/product/10-pieces-silver-color-hot-selling-aluminum-industrial-case-for-electronics-pcb-size-55-106-150/505449_32589228296.html)
+
+There is one hole in the PCB near the PA is to provide some mechanical pressure between the PCB and the enclosure slot to improve thermal dissipation. This is a 3.3mm diameter for standard fit of M3 size hardware. Other similar hardware, including M2.5, M2 or imperial, may be used. 
+
+A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw is recommended to provide the mechanical pressure for thermal dissipation. This requires drilling a countersunk hole in your enclosure, but can be done in a way that keeps the bottom of the enclosure flat and smooth. To determine the correct position for this hole, you can slide in and position your Hermes-Lite 2.0 and then use a center punch through the PCB hole to mark on the enclosure where to drill the hole. Finally, apply some thermal grease on the bottom edge of the PCB near the PA that contacts with the enclosure to further improve thermal dissipation. 
+
+[![screw](pictures/screw.jpg)](pictures/screw.jpg)
+
+[![hl2complete](pictures/hl2complete.jpg)](pictures/hl2complete.jpg)
+
+If you fully enclose the Hermes-Lite 2.0, you may need to add a small fan to provide proper ventilation. There are various plans for 3D printer end caps on [github](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/enclosure/endcaps). One preferred way top operate a Hermes-Lite is to just use half of the recommended enclosure for thermal dissipation and no end caps. This allows easy access and viewing of the Hermes-Lite as well as decent airflow. This is what is pictured above. 
+
+The AD9866 may run hot in some builds of the Hermes-Lite 2.0 or at some locations. There are small heat sinks such as [this](https://www.digikey.com/product-detail/en/assmann-wsw-components/V5618A/AE10819-ND/3511413) or [this](https://www.digikey.com/product-detail/en/assmann-wsw-components/V2017B/AE10837-ND/3511410) which may be used to help cool the AD9866. The size of the AD9866 is 9mm by 9mm, so care must be taken to not short pins if any heat sink that size or larger is used. There are [heat sink kits](https://www.frys.com/product/9527972), intended for the Raspberry Pi, which can be repurposed for the Hermes-Lite 2.0. The larger heat sink can be used on the FPGA, and the smaller heat sink can be used on the AD9866.
+
+# Gateware Update
+
+The Hermes-Lite 2.0 comes with the latest gateware preinstalled. [SparkSDR](http://www.ihopper.org/radio/) or [OpenHPSDR Protocol 1 Programmers](https://github.com/TAPR/OpenHPSDR-Protocol1-Programmers) are used to update the gateware over ethernet. Gateware updates are announced on the [Google Groups](http://www.hermeslite.com) discussion forum and link to more detailed instructions.
+
+# Calibration
+
+The Hermes-Lite must have the proper bias current set for the PA. This is done at the factory. If you wish to reset this, please use [Quisk](http://james.ahlstrom.name/quisk), [SparkSDR](http://www.ihopper.org/radio) or this [simple standalone program](http://james.ahlstrom.name/hl2setup/). Please see the [HL2 Quisk PA Bias](https://youtu.be/mEUiqmx37L8) video for more details.
+
+The forward and reverse power sense uses a default profile. For best accuracy, calibrate the power meter against a known reference with repeated readings. In Quisk this is under Config->Your Radio->Hardware->Power meter calibration. A similar calibration table can be made and/or used in Spark SDR.
