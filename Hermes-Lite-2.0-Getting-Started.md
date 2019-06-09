@@ -90,6 +90,8 @@ The recommended and tested enclosure for the Hermes-Lite 2 is brand SZOMK model 
  * [Ebay](https://www.ebay.com/itm/DIY-Project-Aluminium-Enclosure-Box-for-Electronic-Instrument-150-106-55-mm-/253190179267) raw aluminum, MOQ 1
  * [AliExpress](https://www.aliexpress.com/store/product/10-pieces-silver-color-hot-selling-aluminum-industrial-case-for-electronics-pcb-size-55-106-150/505449_32589228296.html)
 
+## Hardware
+
 There is one hole in the PCB near the PA is to provide some mechanical pressure between the PCB and the enclosure slot to improve thermal dissipation. This is a 3.3mm diameter for standard fit of M3 size hardware. Other similar hardware, including M2.5, M2 or imperial, may be used. 
 
 A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw is recommended to provide the mechanical pressure for thermal dissipation. This requires drilling a countersunk hole in your enclosure, but can be done in a way that keeps the bottom of the enclosure flat and smooth. To determine the correct position for this hole, you can slide in and position your Hermes-Lite 2.0 and then use a center punch through the PCB hole to mark on the enclosure where to drill the hole. Finally, apply some thermal grease on the bottom edge of the PCB near the PA that contacts with the enclosure to further improve thermal dissipation. 
@@ -101,6 +103,8 @@ A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw i
 If you fully enclose the Hermes-Lite 2.0, you may need to add a small fan to provide proper ventilation. There are various plans for 3D printer end caps on [github](https://github.com/softerhardware/Hermes-Lite2/tree/master/hardware/enclosure/endcaps). One preferred way top operate a Hermes-Lite is to just use half of the recommended enclosure for thermal dissipation and no end caps. This allows easy access and viewing of the Hermes-Lite as well as decent airflow. This is what is pictured above. 
 
 The AD9866 may run hot in some builds of the Hermes-Lite 2.0 or at some locations. There are small heat sinks such as [this](https://www.digikey.com/product-detail/en/assmann-wsw-components/V5618A/AE10819-ND/3511413) or [this](https://www.digikey.com/product-detail/en/assmann-wsw-components/V2017B/AE10837-ND/3511410) which may be used to help cool the AD9866. The size of the AD9866 is 9mm by 9mm, so care must be taken to not short pins if any heat sink that size or larger is used. There are [heat sink kits](https://www.frys.com/product/9527972), intended for the Raspberry Pi, which can be repurposed for the Hermes-Lite 2.0. The larger heat sink can be used on the FPGA, and the smaller heat sink can be used on the AD9866.
+
+There are other 4 mounting holes on near each corner which are for optional mounting in custom enclosures; these holes also have a 3.3mm diameter. Only M3 (or smaller) screws with smaller heads, such as [cheesehead](http://www.metrication.com/engineering/fastener.html), should be used here as there is limited clearance.
 
 # Gateware Update
 

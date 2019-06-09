@@ -149,21 +149,7 @@ The kit includes the proper barrel connector for the Hermes-Lite 2. Connect +12V
 
 ## Enclosure
 
-The recommended and tested enclosure for the Hermes-Lite 2 is brand SZOMK model number AK-C-C12. A raw finish (no powder coating) is recommended for best thermal dissipation. These enclosures are available from AliExpress, Ebay and Amazon. Equivalent enclosures can be found by searching for "55*105*150 aluminum" or "55*106*150 aluminum" on Google. Different permutations of 55*105*150 and substituting x for * will lead to more hits. Note that some makers specify this enclosure at 106mm width and others at 105mm width. Some sources are:
-
- * [Amazon](https://www.amazon.com/15010555mm-5-94-12-16inch-Electronic-Enclousure-Amplifier/dp/B00ZOM3BUK) raw aluminum
- * [Ebay](https://www.ebay.com/itm/Aluminium-Enclosure-Box-for-Electronic-Instrument-DIY-Project-150-106-55mm-/172974561580?var=&hash=item284616592c) unknown finish, MOQ 10
- * [Ebay](https://www.ebay.com/itm/DIY-Project-Aluminium-Enclosure-Box-for-Electronic-Instrument-150-106-55-mm-/253190179267) raw aluminum, MOQ 1
- * [AliExpress](https://www.aliexpress.com/store/product/10-pieces-silver-color-hot-selling-aluminum-industrial-case-for-electronics-pcb-size-55-106-150/505449_32589228296.html)
-
-## Hardware
-
-There are 5 larger mounting holes on the Hermes-Lite 2 PCB. The four near each corner are for optional mounting in custom enclosures. The one near the PA is to provide some mechanical pressure between the PCB and the enclosure slot to improve thermal dissipation. All five holes are drilled 3.3mm diameter for standard fit of M3 size hardware. Only M3 screws with smaller heads, such as [cheesehead](http://www.metrication.com/engineering/fastener.html), should be used at the four corners as there is limited clearance. Other similar hardware, including M2.5, M2 or imperial, may be used. 
-
-A [countersunk](http://www.metrication.com/engineering/fastener.html) M3 screw is recommended to provide the mechanical pressure for thermal dissipation. This requires drilling a countersunk hole in your enclosure, but can be done in a way that keeps the bottom of the enclosure flat and smooth. Apply some thermal grease on the bottom edge of the PCB near the PA that contacts with the enclosure to further improve thermal dissipation. 
-
-
-[![screw](pictures/screw.jpg)](pictures/screw.jpg)
+See [this page](Hermes-Lite-2.0-Getting-Started#enclosure) describing the recommended enclosures and how to mount the Hermes-Lite 2.0 board there.
 
 ## N2ADR Companion Filter Card
 
