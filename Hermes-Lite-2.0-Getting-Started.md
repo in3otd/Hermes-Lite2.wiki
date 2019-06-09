@@ -104,7 +104,7 @@ The AD9866 may run hot in some builds of the Hermes-Lite 2.0 or at some location
 
 # Gateware Update
 
-The Hermes-Lite 2.0 comes with the latest gateware preinstalled. [SparkSDR](http://www.ihopper.org/radio/) or [OpenHPSDR Protocol 1 Programmers](https://github.com/TAPR/OpenHPSDR-Protocol1-Programmers) are used to update the gateware over ethernet. Gateware updates are announced on the [Google Groups](http://www.hermeslite.com) discussion forum and link to more detailed instructions.
+The assembled Hermes-Lite 2.0 comes with the latest gateware preinstalled. When the Hermes-Lite 2.0 gateware is updated, you may want to flash your unit with the latest version as described in the [Updating Gateware](Updating-Gateware) page.
 
 # Calibration
 

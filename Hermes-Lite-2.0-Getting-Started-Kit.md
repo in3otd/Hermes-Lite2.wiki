@@ -214,25 +214,9 @@ Please see the [HL2 Quisk PA Bias](https://youtu.be/mEUiqmx37L8) video.
 Please see the [HL2 PowerSDR Setup](https://youtu.be/97UZi8qYAKM) video.
 
 
-# Firmware Update
+# Gateware Update
 
-The assembled Hermes-Lite 2.0 comes with the latest gateware preinstalled. When the Hermes-Lite 2.0 gateware is updated, you may want to flash your unit with the latest version. Currently, this can be done with either a Altera USB Blaster, a Raspberry PI or Ethernet.  Support for updating via Ethernet requires Gateware version 412 (20190412) or later.
-
-
-## USB Blaster Clone
-
-This [Altera USB Blaster](https://www.ebay.com/itm/altera-Mini-Usb-Blaster-Cable-For-CPLD-FPGA-NIOS-JTAG-Altera-Programmer/200943750380) programming cable may be used to update the FPGA gateware. These are available from many sources found if one searches for [Altera USB Blaster](http://lmgtfy.com/?q=altera+usb+blaster). There are a variety of units, but the least expensive ones in the $3 to $7 range work fine. There are some issues with Windows 10 and STM-based models. Please see [this thread.](https://groups.google.com/d/msg/hermes-lite/wCY4_vN7t8Y/D5_vkipYGgAJ)
-
-If using an Altera USB Blaster or clone with Quartus software please see the [HL2 Firmware Update]( https://youtu.be/5m2kUmod0yQ) video.
-
-A genuine Altera USB Blaster Rev B dates 2004 has been reported to work too as well as later Rev C units.
-
-Quartus version 14 and above are only compatible with 64 bit Windows. So if you are using 32 Bit windows then you will probably need to choose V13.1.
-
-## Raspberry Pi
-
-Please see the [Raspberry Pi Test](Hermes-Lite-Test) page for details on how to program and test a Hermes-Lite 2.0 with only a Raspberry Pi.  
-
+The assembled Hermes-Lite 2.0 comes with the latest gateware preinstalled. When the Hermes-Lite 2.0 gateware is updated, you may want to flash your unit with the latest version as described in the [Updating Gateware](Updating-Gateware) page.
 
 # LEDs
 
